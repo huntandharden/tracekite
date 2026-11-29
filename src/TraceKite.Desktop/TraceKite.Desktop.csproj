@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>TraceKite</AssemblyName>
+    <RootNamespace>TraceKite.Desktop</RootNamespace>
+    <Product>TraceKite</Product>
+    <Version>1.0.0</Version>
+    <InformationalVersion>1.0</InformationalVersion>
+    <Description>TraceKite · Check Point Gaia workspace</Description>
+    <ApplicationIcon>Assets/TraceKite.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TraceKite.Checks" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="[1.0.4370.26]" />
+    <Resource Include="Assets/TraceKite.ico;Assets/TraceKite.png" />
+    <EmbeddedResource Include="../../catalog/checkmates.json" LogicalName="TraceKite.CheckMates" />
+    <Content Include="TerminalAssets/**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets/TraceKite.png" Link="TerminalAssets/brand.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="../TraceKite.Application/TraceKite.Application.csproj" />
+    <ProjectReference Include="../TraceKite.Infrastructure/TraceKite.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

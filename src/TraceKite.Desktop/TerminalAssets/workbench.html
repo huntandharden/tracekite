@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+  <link rel="stylesheet" href="vendor/xterm.css">
+  <link rel="stylesheet" href="workbench.css">
+  <title>TraceKite</title>
+</head>
+<body>
+  <nav class="rail" aria-label="Çalışma alanı">
+    <div class="brand"><img src="brand.png" alt=""><div><strong>TRACE<span>KITE</span></strong><small>CHECK POINT GAIA</small></div></div>
+    <div class="rail-section">
+      <button data-nav="terminal" aria-current="page"><span class="nav-icon" aria-hidden="true">⌘</span>Terminal</button>
+      <button data-nav="catalog"><span class="nav-icon" aria-hidden="true">◈</span>Sorun Giderme</button>
+      <button data-nav="records"><span class="nav-icon" aria-hidden="true">▤</span>Komut Kayıtları</button>
+      <button data-nav="files"><span class="nav-icon" aria-hidden="true">↕</span>Dosyalar ve PCAP</button>
+      <button data-nav="model"><span class="nav-icon" aria-hidden="true">✧</span>Model İnceleme</button>
+      <button data-nav="devices"><span class="nav-icon" aria-hidden="true">▣</span>Cihazlar</button>
+    </div>
+    <div class="rail-section rail-bottom">
+      <button data-nav="help"><span class="nav-icon" aria-hidden="true">?</span>Yardım</button>
+      <button data-nav="updates"><span class="nav-icon" aria-hidden="true">↻</span>Güncellemeler</button>
+      <button data-nav="about"><span class="nav-icon" aria-hidden="true">◎</span>Hakkında</button>
+    </div>
+    <div class="connection-slot">
+      <div class="connection-name"><i id="rail-dot" aria-hidden="true"></i><strong id="rail-device">Cihaz seçilmedi</strong></div>
+      <small id="rail-host">SSH oturumu kapalı</small>
+      <button id="disconnect" class="quiet" data-op="session.disconnect" hidden>Bağlantıyı Kes</button>
+    </div>
+  </nav>
+  <div class="workspace">
+    <header class="workspace-header">
+      <div class="crumb">Çalışma alanı <span aria-hidden="true">/</span> <b id="crumb">Terminal</b></div>
+      <div class="header-actions">
+        <div class="connection-mode"><i id="header-dot" aria-hidden="true"></i><span id="live-mode">Çevrimdışı</span></div>
+        <select id="ui-language" aria-label="Arayüz dili"><option value="tr" lang="tr">Türkçe</option><option value="en" lang="en">English</option></select>
+      </div>
+    </header>
+    <main>
+      <section class="view" data-view="terminal" aria-labelledby="terminal-title">
+        <div class="page-head">
+          <div><h1 id="terminal-title">Terminal<span class="heading-dot">.</span></h1><p id="terminal-context">Cihazın canlı CLI oturumu ve komut çıktıları.</p></div>
+          <div class="actions"><button id="triage-back" data-nav="catalog" hidden>İncelemeye Dön</button><button data-nav="files" class="quiet">Dosya Aktar</button><button id="terminal-review" data-op="terminal.review" disabled>Modele Sor</button>
+            <button id="terminal-save" data-op="terminal.save" class="primary" disabled>Oturumu Kaydet</button></div>
+        </div>
+        <div class="console panel">
+          <div class="console-bar">
+            <div class="console-title"><span class="chevron" aria-hidden="true">›_</span><strong id="prompt-state">Gaia SSH</strong></div>
+            <div class="actions">
+              <button id="expert" data-op="terminal.expert" hidden>Expert’e Geç</button><button id="clish" data-op="terminal.clish" hidden>Clish’e Dön</button>
+              <button id="cancel-query" data-op="session.cancel" hidden>İptal</button>
+              <button id="last-record" hidden>Son Komut Kaydı</button><button id="terminal-copy" disabled>Kopyala</button><button id="terminal-clear" disabled>Ekranı Temizle</button>
+            </div>
+          </div>
+          <div class="console-body">
+            <div id="terminal" aria-label="Gaia CLI terminali"></div>
+            <div id="terminal-empty" class="terminal-empty">
+              <div class="scope-mark" aria-hidden="true"><i></i><i></i><i></i><img src="brand.png" alt=""></div>
+              <h2>SSH oturumu bekleniyor</h2>
+              <p>Bir Gaia cihazı seçip bağlantıyı aç.</p>
+              <button class="primary" data-nav="devices">Cihazlara Git <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <form id="staged" class="staged" hidden>
+            <label for="staged-command" id="staged-label">Komut taslağı</label>
+            <div class="actions stretched"><input id="staged-command" maxlength="65535" spellcheck="false" class="mono"><button type="button" id="staged-close">Vazgeç</button><button id="staged-run" class="primary">Çalıştır</button></div>
+            <small id="staged-mode"></small>
+          </form>
+          <div class="console-footer"><span id="terminal-hint">Enter gönderir · Ctrl+C durdurur</span><span><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>C</kbd> kopyala</span></div>
+        </div>
+      </section>
+      <section class="view" data-view="devices" hidden aria-labelledby="devices-title">
+        <div class="page-head">
+          <div><h1 id="devices-title">Cihazlar<span class="heading-dot">.</span></h1><p>Gaia profilleri, SSH bağlantısı ve sürüm sorguları.</p></div>
+          <div class="actions"><button class="quiet" id="run-sample" data-op="version.sample">Örnek Sorgu</button><button class="primary" id="new-profile" data-op="profile.new">Yeni Profil</button></div>
+        </div>
+        <div class="split device-split">
+          <div class="panel list-pane"><h2>Kayıtlı cihazlar</h2><div id="profile-list" class="scroll-list"></div></div>
+          <div class="stack">
+            <form id="profile-form" class="panel form">
+              <h2>Cihaz profili</h2>
+              <fieldset id="profile-fields">
+                <div class="fields"><label>Profil adı<input id="profile-name" maxlength="64" required></label><label>SSH kullanıcısı<input id="profile-user" maxlength="64" required></label></div>
+                <div class="fields host-fields"><label>Cihaz adresi<input id="profile-host" maxlength="253" required spellcheck="false"></label><label>Port<input id="profile-port" inputmode="numeric" maxlength="5" value="22" required></label></div>
+                <label>Kimlik doğrulama<select id="profile-auth"><option value="Password">SSH parolası</option><option value="PublicKey">SSH anahtarı</option></select></label>
+                <label>SSH sunucu açık anahtarı <button class="inline-help" type="button" data-nav="help" title="Sunucu anahtarını ve parmak izini doğrulama">ⓘ</button>
+                  <input id="profile-key" maxlength="8192" class="mono" spellcheck="false" placeholder="ssh-ed25519 …"></label>
+                <div class="actions"><button class="primary">Profili Kaydet</button></div>
+              </fieldset>
+            </form>
+            <form id="connect-form" class="panel form connection-form">
+              <h2>SSH oturumu</h2>
+              <div class="actions stretched">
+                <label><span id="ssh-secret-label">SSH parolası</span><input id="ssh-secret" type="password" maxlength="1024" autocomplete="off"></label>
+                <button id="connect" class="primary" disabled>Bağlan</button><button id="run-live" type="button" data-op="version.live" disabled>Sürümü Sorgula</button>
+              </div>
+            </form>
+            <div class="panel form"><h2>Sürüm ve geçmiş</h2><div class="facts" id="version-result"></div><div id="run-history" class="history"></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="view" data-view="catalog" hidden aria-labelledby="catalog-title">
+        <div class="page-head"><div><h1 id="catalog-title">Sorun Giderme<span class="heading-dot">.</span></h1><p>Yaşadığın belirtiyi seç, kontrolü yap ve bulguya göre ilerle.</p></div>
+          <button data-nav="records">Komut Kayıtları</button></div>
+        <div class="triage-layout">
+          <details class="panel list-pane triage-symptoms" id="triage-symptoms" open>
+            <summary>Hangi sorunla karşılaştın?</summary>
+            <label class="triage-search">Belirti ara
+              <input id="triage-search" type="search" placeholder="Örn. MTU, VLAN, CPU, oturum kopması" maxlength="160">
+            </label>
+            <small id="triage-count" role="status"></small>
+            <div id="triage-flows"></div>
+          </details>
+          <article class="panel triage-panel" id="triage-panel">
+            <div class="panel-head"><h2 id="triage-title">Bir belirti seç</h2><small id="triage-device"></small></div>
+            <p id="triage-description">Seçtiğin belirti için ilk kontrol burada açılır.</p>
+            <div id="triage-current" hidden>
+              <div class="triage-step">
+                <h3 id="triage-step-title"></h3><p id="triage-instruction"></p>
+                <div class="actions triage-controls">
+                  <button class="primary" id="triage-run">Kontrolü Çalıştır</button>
+                  <button id="triage-cancel" data-op="session.cancel" hidden>İptal</button>
+                  <button id="triage-connect" hidden>Cihaz Seç</button>
+                  <button id="triage-manual" hidden>Kendi Ölçümümle İlerle</button>
+                  <small id="triage-hint" role="status"></small>
+                </div>
+                <details id="triage-evidence" class="triage-evidence" hidden>
+                  <summary id="triage-evidence-title">Kontrol çıktısı</summary>
+                  <pre id="triage-output"></pre>
+                  <div class="actions">
+                    <button id="triage-export">Kaydı Kaydet</button><button id="triage-record">Komut Kaydını Aç</button>
+                  </div>
+                </details>
+                <details id="triage-baseline" class="triage-evidence" hidden>
+                  <summary id="triage-baseline-title">İlk örnek</summary><pre id="triage-baseline-output"></pre>
+                </details>
+                <div id="triage-comparison" class="triage-evidence" hidden>
+                  <h3>Ölçüm Farkı</h3><pre id="triage-delta"></pre>
+                </div>
+                <div id="triage-observations" class="triage-observations" hidden>
+                  <h3 id="triage-observations-title">Çıktıda ne gördün?</h3><div class="actions" id="triage-outcomes"></div>
+                </div>
+              </div>
+              <div id="triage-notes" class="triage-notes" hidden><h3>İnceleme özeti</h3><ul id="triage-history"></ul></div>
+              <div class="actions"><button class="quiet" id="triage-undo" hidden>Önceki Kontrol</button><button class="quiet" id="triage-reset" hidden>Yeniden Başlat</button>
+                <button class="quiet" id="triage-copy" hidden>Özeti Kopyala</button></div>
+            </div>
+            <details id="triage-references" class="triage-community" hidden>
+              <summary>İlgili kontroller ve rehberler</summary>
+              <div class="actions triage-references" id="triage-reference-list"></div>
+            </details>
+            <details id="triage-community" class="triage-community" hidden>
+              <summary id="triage-community-title">Benzer vakalar</summary>
+              <div id="triage-cases"></div>
+            </details>
+          </article>
+        </div>
+        <details class="panel catalog-tools" id="catalog-tools">
+          <summary>Komut ve rehberler</summary>
+          <div class="panel filterbar">
+            <label>Konu<select id="catalog-topic"></select></label>
+            <label>Kabuk<select id="catalog-shell"><option value="">Tümü</option><option>Clish</option><option>Expert</option><option value="reference">Rehber</option></select></label>
+            <label>Komut veya işlev ara<input id="catalog-search" type="search" maxlength="250"></label>
+          </div>
+          <div class="split catalog-split">
+            <div class="panel list-pane"><div class="panel-head"><h2>İlgili kontroller</h2><small id="catalog-count"></small></div><div id="catalog-list" class="scroll-list"></div></div>
+            <article class="panel detail"><div id="catalog-detail"></div><div class="actions" id="catalog-actions" hidden>
+              <button id="catalog-run" class="primary">Çalıştır</button><button id="catalog-stage">Terminalde Hazırla</button><button id="catalog-source">Üretici Belgesi</button></div>
+              <pre id="catalog-output" hidden></pre>
+            </article>
+          </div>
+        </details>
+      </section>
+      <section class="view" data-view="records" hidden aria-labelledby="records-title">
+        <div class="page-head"><div><h1 id="records-title">Komut Kayıtları<span class="heading-dot">.</span></h1><p>Çalıştırılan sorgular ve ayrı kaydedilebilir çıktılar.</p></div>
+          <button id="save-records" data-op="record.saveAll">Tümünü Kaydet</button></div>
+        <div class="split records-split">
+          <div class="panel list-pane"><h2>Oturum kayıtları</h2><div id="record-list" class="scroll-list"></div></div>
+          <div class="panel detail"><div class="panel-head"><h2 id="record-title">Bir kayıt seç</h2><small id="record-status"></small></div>
+            <pre id="record-output"></pre>
+            <div id="record-actions" class="actions" hidden><button id="record-copy">Çıktıyı Kopyala</button><button id="record-stage">Terminalde Hazırla</button>
+              <button id="record-review">Modele Sor</button><button id="record-save" class="primary">Kaydı Kaydet</button></div>
+          </div>
+        </div>
+      </section>
+      <section class="view" data-view="files" hidden aria-labelledby="files-title">
+        <div class="page-head"><div><h1 id="files-title">Dosyalar ve PCAP<span class="heading-dot">.</span></h1><p id="transfer-device">Uzak dosya aktarımı ve yerel paket inceleme.</p></div>
+          <button class="quiet" id="capture-local">Yerel PCAP Aç</button></div>
+        <div class="panel form">
+          <div class="fields host-fields"><label>Cihazdaki dosya yolu<input class="mono" id="file-path" maxlength="4096" placeholder="/var/log/tani.pcap" spellcheck="false"></label>
+            <label>Protokol<select id="file-protocol"><option>SCP</option><option>SFTP</option></select></label></div>
+          <div class="actions"><button data-file="file.upload">Yükle</button><button data-file="file.download">İndir</button>
+            <button data-file="capture.remote" class="primary">Cihazdaki PCAP’i Aç</button><button id="file-cancel" data-op="file.cancel" hidden>İptal</button>
+            <span class="subtle" id="file-state" role="status"></span></div>
+          <details><summary>Farklı aktarım hesabı</summary><div class="fields">
+            <label>SSH kullanıcısı<input id="transfer-user" maxlength="64"></label>
+            <label>Yöntem<select id="transfer-auth"><option value="Password">SSH parolası</option><option value="PublicKey">SSH anahtarı</option></select></label>
+            <label>SSH / anahtar parolası<input id="transfer-secret" type="password" maxlength="1024" autocomplete="off"></label></div></details>
+        </div>
+        <div class="panel detail capture-detail">
+          <div class="panel-head"><div><h2>Paket inceleyici</h2><small id="capture-name">Cihazdaki veya yerel bir paket kaydını aç.</small></div>
+            <input id="packet-filter" aria-label="Paket filtresi" type="search" maxlength="250" placeholder="IP, protokol, port…" disabled></div>
+          <div class="table-scroll"><table><thead><tr><th>No</th><th>Zaman (UTC)</th><th>Kaynak</th><th>Hedef</th><th>Protokol</th><th>Bayt</th><th>Bilgi</th></tr></thead><tbody id="packet-rows"></tbody></table></div>
+          <div class="actions pager"><button id="packet-prev" disabled>Önceki</button><small id="packet-page">0 paket</small><button id="packet-next" disabled>Sonraki</button></div>
+          <pre id="packet-detail"></pre>
+        </div>
+      </section>
+      <section class="view" data-view="model" hidden aria-labelledby="model-title">
+        <div class="page-head"><div><h1 id="model-title">Model İnceleme<span class="heading-dot">.</span></h1><p>Paylaşılacak metni gözden geçir ve sorunu seçtiğin modele sor.</p></div>
+          <button id="model-last-status" data-op="model.status">Son Durumu Al</button></div>
+        <form id="model-form" class="model-layout">
+          <div class="panel form">
+            <div class="actions presets"><button type="button" id="ollama">Yerel Ollama</button><button type="button" id="openai">OpenAI</button></div>
+            <label>Model API adresi<input id="model-endpoint" class="mono" maxlength="2048" value="http://127.0.0.1:11434/v1/chat/completions" required></label>
+            <div class="fields"><label>Model kimliği<input id="model-name" maxlength="200" required></label>
+              <label>API anahtarı (gerekiyorsa)<input id="model-key" type="password" maxlength="2048" autocomplete="off"></label></div>
+          </div>
+          <div class="split">
+            <div class="panel form"><label>Soru<textarea id="model-question" maxlength="4000" rows="3" required></textarea></label>
+              <label>Gönderilecek çıktı <small id="model-source"></small><textarea id="model-context" class="mono context" maxlength="24000"></textarea></label>
+              <div class="actions"><button class="primary" id="model-send">Modele Gönder</button><button type="button" id="model-cancel" data-op="model.cancel" hidden>İptal</button></div></div>
+            <div class="panel detail"><div class="panel-head"><h2>Model yanıtı</h2><small id="model-status" role="status"></small></div><pre id="model-answer"></pre></div>
+          </div>
+        </form>
+      </section>
+      <section class="view" data-view="help" hidden aria-labelledby="help-title">
+        <div class="page-head"><div><h1 id="help-title">Yardım<span class="heading-dot">.</span></h1><p>Gaia cihazına bağlan, belirtiyi incele ve bulguları kaydet.</p></div></div>
+        <div class="help-grid">
+          <article class="panel help-card"><h2>SSH bağlantısı</h2><p>Cihazlar’da parola veya SSH anahtarıyla bir profil oluştur. Parolayla giriş için kullanıcı SSH anahtarı gerekmez. İlk bağlantıda cihazın SHA-256 parmak izini güvenilir bir kaynaktan doğrula.</p><details><summary>SSH anahtarıyla giriş</summary><p>Windows kullanıcı klasöründeki <code>.ssh</code> dizinine kullanıcı anahtarını yerleştir. Cihazın OpenSSH biçimindeki <code>ssh_host_*_key.pub</code> açık anahtarını yöneticinden alıp profile ekle.</p></details><button data-nav="devices">Cihazları Aç</button></article>
+          <article class="panel help-card"><h2>Clish ve Expert</h2><p>Terminal, bağlandığında Gaia CLI’yi açar. Expert’e Geç düğmesine basıp cihazın istediği Expert parolasını terminale yaz. Ctrl+C komutu durdurur. Oturumu Kaydet ile terminal metnini dışa aktarabilirsin.</p><button data-nav="terminal">Terminali Aç</button></article>
+          <article class="panel help-card"><h2>Belirtiden sonraki adıma</h2><p>Sorun Giderme’de MTU, VLAN veya oturum kopması gibi bir belirti ara. Kontrolü çalıştır veya kendi ölçümünü kullan. Bulguyu seçip önerilen sonraki adıma geç. Komut Kayıtları’ndan çıktıyı ayrı kaydet.</p><button data-nav="catalog">Sorun Gidermeyi Aç</button></article>
+          <article class="panel help-card"><h2>Dosya aktarımı ve PCAP</h2><p>Gaia üzerindeki tam dosya yolunu gir. SCP veya SFTP ile aktar. PCAP ve PCAPNG dosyalarını yerel inceleyicide IP, port ve protokole göre filtrele. İnceleyici 128 MiB ve ilk 50.000 paketle sınırlı.</p><button data-nav="files">Dosyaları Aç</button></article>
+          <article class="panel help-card"><h2>Çıktıyı modele sor</h2><p>Terminal veya komut kaydından Modele Sor’u seç. Çıktıyı gözden geçir, paylaşılacak veriyi düzenle ve model adresini kontrol et. Gönderim Modele Gönder’e bastığında başlar.</p><button data-nav="model">Model İncelemeyi Aç</button></article>
+          <article class="panel help-card"><h2>Güncelleme ve geri dönüş</h2><p>Güncellemeler’den aynı sürüme ait SHA-256 ve ZIP dosyalarını seç. Bekleyen sürümü kontrol edip yeniden başlat. Önceki Kuruluma Dön ile bir önceki etkin sürümü seçebilirsin.</p><button data-nav="updates">Güncellemeleri Aç</button></article>
+        </div>
+      </section>
+      <section class="view" data-view="updates" hidden aria-labelledby="updates-title">
+        <div class="page-head"><div><h1 id="updates-title">Güncellemeler<span class="heading-dot">.</span></h1><p>Mevcut TraceKite klasörünü kullanarak uygulamayı veya rehber içeriğini güncelle.</p></div></div>
+        <div class="help-grid">
+          <article class="panel help-card">
+            <h2>Uygulama</h2>
+            <p>Önce yayımlanan SHA-256 dosyasını seç veya değerini yapıştır. Ardından aynı paketin ZIP dosyasını seç.</p>
+            <small id="update-version"></small>
+            <small class="installation-path" id="update-root"></small>
+            <form id="update-form">
+              <label>Paketin SHA-256 değeri<input id="update-hash" maxlength="4096" spellcheck="false" autocomplete="off"></label>
+              <div class="actions">
+                <button id="update-checksum" data-op="updates.checksum" type="button" disabled>SHA-256 Dosyası Seç</button>
+                <button id="update-install" class="primary" type="submit" disabled>Windows Paketi Seç</button>
+              </div>
+            </form>
+            <small id="update-package" hidden></small>
+            <div class="actions">
+              <button id="update-restart" data-op="updates.restart" hidden>TraceKite’ı Yeniden Başlat</button>
+              <button id="update-rollback" data-op="updates.rollback" hidden>Önceki Kuruluma Dön</button>
+            </div>
+            <small id="update-lock" hidden>Önce SSH oturumunu kapat ve çalışan işlemlerin bitmesini bekle.</small>
+          </article>
+          <article class="panel help-card">
+            <h2>Sorun giderme rehberleri</h2>
+            <p>Yeni vakaları JSON paketiyle ekle. İçe aktarılan vakalar hemen ilgili konularda görünür.</p>
+            <small id="guide-revision"></small>
+            <div><button id="guide-import" data-op="guides.import" disabled>Rehber Paketi Seç</button></div>
+          </article>
+        </div>
+        <p id="update-notice" role="status" hidden></p>
+      </section>
+
+      <section class="view" data-view="about" hidden aria-labelledby="about-title">
+        <div class="page-head"><div><h1 id="about-title">Hakkında<span class="heading-dot">.</span></h1></div></div>
+        <article class="panel about-hero"><img src="brand.png" alt="TraceKite simgesi"><div><h2>TraceKite</h2><p>Check Point Gaia için bağımsız Windows tanılama aracı</p><span class="tag" id="app-version">Sürüm bilgisi yükleniyor</span></div></article>
+        <div class="help-grid">
+          <article class="panel help-card"><h2>Araçlar ve gereksinimler</h2><p>Gaia terminali, yönlendirmeli sorun giderme, komut kayıtları, dosya aktarımı ve paket inceleyici. Windows üzerinde .NET 10 Desktop Runtime ve Microsoft Edge WebView2 Runtime kullanır.</p><button data-nav="help">Yardımı Aç</button></article>
+          <article class="panel help-card"><h2>Yerel veriler</h2><p>Cihaz profilleri ve sürüm sorgusu geçmişi <code>%LOCALAPPDATA%\TraceKite</code> altında saklanır. Komut çıktısı ve terminal metni, kaydettiğin dosyaya yazılır. SSH parolası ve model API anahtarı profile yazılmaz.</p></article>
+          <article class="panel help-card"><h2>Bileşenler</h2><p>Arayüz için WebView2, SSH ve aktarım için SSH.NET, terminal gösterimi için xterm.js kullanılır.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer class="status"><i aria-hidden="true"></i><span id="status" role="status">TraceKite yükleniyor…</span><span class="status-label">YEREL ÇALIŞMA ALANI</span></footer>
+  </div>
+  <script src="vendor/xterm.js"></script>
+  <script src="vendor/addon-fit.js"></script>
+  <script src="workbench-language.js"></script>
+  <script src="workbench-triage-en.js"></script>
+  <script src="workbench-terminal.js"></script>
+  <script src="workbench-triage.js"></script>
+  <script src="workbench.js"></script>
+</body>
+</html>

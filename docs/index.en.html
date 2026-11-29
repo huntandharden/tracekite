@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-repository="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Connect to Check Point Gaia, troubleshoot by symptom, and save your findings with TraceKite.">
+  <title>TraceKite | Check Point Gaia diagnostics</title>
+  <link rel="alternate" hreflang="tr" href="index.html">
+  <link rel="icon" type="image/png" href="media/tracekite.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.en.html"><img src="media/tracekite.png" alt="" width="256" height="256"><span>Trace<span>Kite</span></span></a>
+      <nav class="primary-nav" aria-label="Main menu">
+        <a href="#workflows">Features</a>
+        <a href="#setup">Get started</a>
+        <a href="#download">Download</a>
+      </nav>
+      <nav class="locale" aria-label="Language">
+        <a href="index.html" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a>
+        <a href="index.en.html" lang="en" aria-current="page">EN</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <h1>Troubleshoot Check Point Gaia in one place<span>.</span></h1>
+          <p>Connect over SSH and work from a symptom to the next check. Review terminal sessions, individual command outputs, and packet captures in one Windows workspace.</p>
+          <div class="actions">
+            <a class="button primary" href="#download">Download for Windows</a>
+            <a class="button" href="#workflows">Explore workflows</a>
+          </div>
+        </div>
+        <figure>
+          <a class="shot" href="media/gaia-terminal-en.png">
+            <img src="media/gaia-terminal-en.png" width="1374" height="833" alt="TraceKite terminal connected to an example Gaia device showing the output of show route">
+          </a>
+          <figcaption>TraceKite 1.0 · Route query in an example Gaia session</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap workflows" id="workflows" aria-labelledby="workflows-title">
+      <div class="section-intro">
+        <h2 id="workflows-title">From symptom to evidence</h2>
+        <p>Run a check on a connected Gaia firewall or management server, assess the result, and choose the evidence you want to share.</p>
+      </div>
+      <article class="workflow">
+        <div class="workflow-text">
+          <h3>Narrow down an issue by symptom</h3>
+          <p>Search 52 guided workflows across seven topics for symptoms such as VPN problems, VLAN mismatches, CPU load, or dropped sessions.</p>
+          <ul>
+            <li>Run a built-in check or use your existing measurements.</li>
+            <li>Choose what you observed to see the next check or action.</li>
+          </ul>
+        </div>
+        <figure>
+          <a class="shot" href="media/vpn-mtu-en.png">
+            <img src="media/vpn-mtu-en.png" width="1374" height="833" loading="lazy" alt="VPN workflow showing a path MTU check and two observations for a stalling transfer">
+          </a>
+          <figcaption>Check path MTU when small VPN packets pass but large transfers stall.</figcaption>
+        </figure>
+      </article>
+      <article class="workflow">
+        <div class="workflow-text">
+          <h3>Save terminal sessions and individual outputs</h3>
+          <p>Connect with a password or SSH key. Switch between Clish and Expert and run commands in the live terminal.</p>
+          <ul>
+            <li><strong>Save Session</strong> exports the terminal transcript.</li>
+            <li><strong>Command Records</strong> lets you save selected command output separately.</li>
+          </ul>
+        </div>
+        <figure>
+          <a class="shot" href="media/command-records-en.png">
+            <img src="media/command-records-en.png" width="1374" height="833" loading="lazy" alt="Command Records showing route output and a Save Record button">
+          </a>
+          <figcaption>The route query and its output in one record.</figcaption>
+        </figure>
+      </article>
+      <article class="workflow">
+        <div class="workflow-text">
+          <h3>Transfer files and inspect packets</h3>
+          <p>Upload or download files over SCP or SFTP using their device paths. Open local or remote PCAP and PCAPNG captures in the app.</p>
+          <ul>
+            <li>Filter by IP address, port, or protocol.</li>
+            <li>Inspect the selected packet’s source, destination, flags, and raw bytes.</li>
+          </ul>
+        </div>
+        <figure>
+          <a class="shot" href="media/files-pcap-en.png">
+            <img src="media/files-pcap-en.png" width="1374" height="833" loading="lazy" alt="Files and PCAP view showing an example TCP packet, headers, and raw bytes">
+          </a>
+          <figcaption>An example TCP SYN packet and its details.</figcaption>
+        </figure>
+      </article>
+      <article class="workflow">
+        <div class="workflow-text">
+          <h3>Ask a model about selected output</h3>
+          <p>Use <strong>Ask a Model</strong> from the terminal or a command record. Check the text you want to share and the model endpoint before sending your question.</p>
+          <p>Supports local Ollama and OpenAI-compatible endpoints.</p>
+        </div>
+        <figure>
+          <a class="shot" href="media/model-review-en.png">
+            <img src="media/model-review-en.png" width="1374" height="833" loading="lazy" alt="Model Review with editable route output and an empty response before sending">
+          </a>
+          <figcaption>Example route output prepared for model review before sending.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="wrap setup" id="setup" aria-labelledby="setup-title">
+      <div class="section-intro">
+        <h2 id="setup-title">Get started</h2>
+        <p>Switch languages in the top-right corner to change the main interface, Help, About, and guided workflows.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Open the package</h3><p>Verify the Windows ZIP against its SHA-256 file. Extract it to a writable folder and launch <code>TraceKite.exe</code>.</p></li>
+        <li><h3>Try a sample query</h3><p>Use <strong>Devices → Sample Query</strong> to see results and query history without a device connection.</p></li>
+        <li><h3>Connect to your device</h3><p>Create a Gaia profile. On the first SSH connection, confirm the device fingerprint against a trusted source.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap download" id="download" aria-labelledby="download-title">
+      <div>
+        <h2 id="download-title">TraceKite 1.0</h2>
+        <p>Portable ZIP for Windows x64. The full interface uses .NET 10 Desktop Runtime and Microsoft Edge WebView2 Runtime.</p>
+      </div>
+      <div class="download-details">
+        <p data-release-hint>Download the Windows ZIP and matching SHA-256 file from <strong>Releases → v1.0</strong> in the GitHub repository.</p>
+        <div class="actions">
+          <a class="button primary" data-github-path="/releases/download/v1.0/TraceKite-1.0-Windows.zip" hidden>Download Windows ZIP</a>
+          <a class="button" data-github-path="/releases/download/v1.0/TraceKite-1.0-Windows.zip.sha256" hidden>SHA-256 file</a>
+        </div>
+        <p>Apply future ZIPs to your existing portable folder from <strong>Updates</strong>. You can select the previous release and restart if needed.</p>
+        <div class="links">
+          <a data-github-path="/blob/main/docs/user-guide.en.md" hidden>User guide</a>
+          <a data-github-path="/releases/tag/v1.0" hidden>v1.0 release notes</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>TraceKite · Independent Windows diagnostics for Check Point Gaia.</p>
+      <a data-github-path="" hidden>GitHub repository</a>
+    </div>
+  </footer>
+</body>
+</html>

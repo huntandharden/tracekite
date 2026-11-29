@@ -1,0 +1,820 @@
+<Window x:Class="TraceKite.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:TraceKite.Desktop"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:domain="clr-namespace:TraceKite.Domain;assembly=TraceKite.Domain"
+        Title="TraceKite" Icon="Assets/TraceKite.ico" Width="1320" Height="850" MinWidth="960" MinHeight="640"
+        Background="{StaticResource Canvas}" Foreground="{StaticResource Ink}" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize" UseLayoutRounding="True" Loaded="OnLoaded">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="55" ResizeBorderThickness="7" GlassFrameThickness="0" CornerRadius="8" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="ShowWhenTrue"/>
+        <Style x:Key="RailIcon" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Meta" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <DrawingBrush x:Key="TerminalEmptyBackground" TileMode="Tile" ViewportUnits="Absolute" Viewport="0,0,16,16" Stretch="Fill">
+            <DrawingBrush.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="{StaticResource Console}" Geometry="M0,0 H16 V16 H0 Z"/>
+                    <GeometryDrawing Geometry="M0,16 V0 H16">
+                        <GeometryDrawing.Pen><Pen Brush="#343D32" Thickness="0.8"/></GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingBrush.Drawing>
+        </DrawingBrush>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource Canvas}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="218"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="62"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border x:Name="WindowMasthead" Grid.ColumnSpan="2" Background="{StaticResource Console}"
+                BorderBrush="#A4573E" BorderThickness="0,0,0,2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="218"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Background="{StaticResource Rail}" BorderBrush="{StaticResource RailLine}" BorderThickness="0,0,1,0" Padding="16,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="#EBD9B9" Width="34" Height="34" Margin="0,0,9,0" CornerRadius="2">
+                            <Viewbox Width="26" Height="26">
+                                <Canvas Width="36" Height="36">
+                                    <Path Fill="{StaticResource Accent}" Data="M3,17 L32,4 L25,32 L16,23 Z"/>
+                                    <Path Stroke="#363A2D" StrokeThickness="2.8" Data="M4,32 L16,23 L31,5"/>
+                                    <Path Stroke="#363A2D" StrokeThickness="1.6" Data="M5,24 L2,28 M12,28 L8,33"/>
+                                </Canvas>
+                            </Viewbox>
+                        </Border>
+                        <TextBlock Text="TraceKite" Foreground="{StaticResource ConsoleInk}" FontFamily="{StaticResource HeadingFont}"
+                                   FontSize="28" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+                <DockPanel Grid.Column="1" Margin="22,0,16,0">
+                    <Border DockPanel.Dock="Right" Background="#33392A" BorderBrush="#5A5B44" BorderThickness="1"
+                            Padding="10,5" CornerRadius="2" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding SessionStatus}" Foreground="{StaticResource ConsoleInk}" FontFamily="Consolas"
+                                   FontSize="12" MaxWidth="190" TextTrimming="CharacterEllipsis"/>
+                    </Border>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Ellipse Width="7" Height="7" Margin="0,0,10,0" VerticalAlignment="Center">
+                            <Ellipse.Style>
+                                <Style TargetType="Ellipse">
+                                    <Setter Property="Fill" Value="#8A8270"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding HasOpenSession}" Value="True"><Setter Property="Fill" Value="#A5C89A"/></DataTrigger>
+                                        <DataTrigger Binding="{Binding InExpert}" Value="True"><Setter Property="Fill" Value="#E18D62"/></DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Ellipse.Style>
+                        </Ellipse>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding ActiveDevice}" Foreground="{StaticResource ConsoleInk}" FontWeight="SemiBold"
+                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding ActiveDevice}"/>
+                            <TextBlock Text="{Binding SelectedProfile.Host}" Foreground="{StaticResource RailMuted}" FontFamily="Consolas"
+                                       FontSize="11" TextTrimming="CharacterEllipsis" ToolTip="{Binding SelectedProfile.Host}"/>
+                        </StackPanel>
+                    </Grid>
+                </DockPanel>
+                <Border Grid.Column="2" BorderBrush="{StaticResource RailLine}" BorderThickness="1,0,0,0" Padding="8,0,9,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="MinimizeWindowButton" Style="{StaticResource CaptionButton}" shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                                Click="OnMinimizeWindow" ToolTip="Simge durumuna küçült" AutomationProperties.Name="Simge durumuna küçült">
+                            <Path Data="M2,7 H13" Stroke="{StaticResource ConsoleInk}" StrokeThickness="1.3"/>
+                        </Button>
+                        <Button x:Name="MaximizeWindowButton" shell:WindowChrome.IsHitTestVisibleInChrome="True" Click="OnToggleMaximizeWindow">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+                                    <Setter Property="ToolTip" Value="Ekranı kapla"/>
+                                    <Setter Property="AutomationProperties.Name" Value="Ekranı kapla"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                                            <Setter Property="ToolTip" Value="Önceki boyuta dön"/>
+                                            <Setter Property="AutomationProperties.Name" Value="Önceki boyuta dön"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <Path Stroke="{StaticResource ConsoleInk}" StrokeThickness="1.2">
+                                <Path.Style>
+                                    <Style TargetType="Path">
+                                        <Setter Property="Data" Value="M2,2 H13 V13 H2 Z"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                                                <Setter Property="Data" Value="M5,5 V2 H14 V11 H11 M2,5 H11 V14 H2 Z"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Path.Style>
+                            </Path>
+                        </Button>
+                        <Button x:Name="CloseWindowButton" Style="{StaticResource CloseCaptionButton}" shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                                Click="OnCloseWindow" ToolTip="Pencereyi kapat" AutomationProperties.Name="Pencereyi kapat">
+                            <Path Data="M3,3 L13,13 M13,3 L3,13" Stroke="{StaticResource ConsoleInk}" StrokeThickness="1.3"/>
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="{StaticResource Rail}" BorderBrush="#111511" BorderThickness="0,0,2,0" Padding="16,20,16,18">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Top">
+                    <Button Style="{StaticResource NavButton}" Tag="{Binding ElementName=TerminalTab}" Click="OnNavigate">
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE756;" Style="{StaticResource RailIcon}"/><TextBlock Text="Terminal"/></StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource NavButton}" Tag="{Binding ElementName=TroubleshootingTab}" Click="OnNavigate">
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE721;" Style="{StaticResource RailIcon}"/><TextBlock Text="Sorun Giderme"/></StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource NavButton}" Tag="{Binding ElementName=CommandRecordsTab}" Click="OnNavigate">
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8A5;" Style="{StaticResource RailIcon}"/><TextBlock Text="Komut Kayıtları"/></StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource NavButton}" Tag="{Binding ElementName=FilesTab}" Click="OnNavigate">
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8B7;" Style="{StaticResource RailIcon}"/><TextBlock Text="Dosyalar ve PCAP"/></StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource NavButton}" Tag="{Binding ElementName=ModelTab}" Click="OnNavigate">
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE90A;" Style="{StaticResource RailIcon}"/><TextBlock Text="Model İnceleme"/></StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource NavButton}" Tag="{Binding ElementName=ConnectionTab}" Click="OnNavigate">
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE7F4;" Style="{StaticResource RailIcon}"/><TextBlock Text="Cihazlar"/></StackPanel>
+                    </Button>
+                    <Button x:Name="CompatibilityHelp" Style="{StaticResource NavButton}" Content="Yardım" Click="OnCompatibilityHelp"/>
+                    <Button x:Name="CompatibilityAbout" Style="{StaticResource NavButton}" Content="Hakkında" Click="OnCompatibilityAbout"/>
+                    <Button x:Name="CompatibilityLanguage" Style="{StaticResource NavButton}" Content="English" Click="OnCompatibilityLanguage"/>
+                </StackPanel>
+                <Border DockPanel.Dock="Bottom" Background="#333829" BorderBrush="{StaticResource RailLine}" BorderThickness="1,2,1,1" CornerRadius="2" Padding="12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding ActiveDevice}" Foreground="{StaticResource ConsoleInk}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding SessionStatus}" Foreground="{StaticResource RailMuted}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        <StackPanel x:Name="PasswordPanel" Margin="0,12,0,0">
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding HasOpenSession}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <Label Content="{Binding ConnectionSecretLabel}" Foreground="{StaticResource RailMuted}" Padding="0,0,0,4"
+                                   Target="{Binding ElementName=QueryPasswordInput}"/>
+                            <PasswordBox x:Name="QueryPasswordInput" IsEnabled="{Binding CanConnect}" MinHeight="34" MaxLength="1024" Padding="8,5"
+                                         BorderBrush="#89785C" Background="{StaticResource Console}" Foreground="{StaticResource ConsoleInk}"
+                                         CaretBrush="#E89469" VerticalContentAlignment="Center" KeyDown="OnConnectKeyDown"/>
+                            <Button x:Name="ConnectButton" Style="{StaticResource PrimaryButton}" Content="_Bağlan" Click="OnConnect"
+                                    IsEnabled="{Binding CanConnect}" Margin="0,8,0,0"/>
+                        </StackPanel>
+                        <Button Content="Oturumu _Kapat" Click="OnDisconnect" IsEnabled="{Binding CanDisconnect}" Margin="0,10,0,0"
+                                Visibility="{Binding HasOpenSession, Converter={StaticResource ShowWhenTrue}}"/>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="38"/>
+            </Grid.RowDefinitions>
+            <TabControl x:Name="WorkspaceTabs" BorderThickness="0">
+                <TabControl.Template>
+                    <ControlTemplate TargetType="TabControl">
+                        <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"/>
+                    </ControlTemplate>
+                </TabControl.Template>
+
+                <TabItem x:Name="ConnectionTab" Header="Cihazlar">
+                    <Grid Margin="24,18,24,18">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <DockPanel Margin="0,0,0,16">
+                            <Button x:Name="NewProfileButton" DockPanel.Dock="Right" Content="Yeni Profil" Click="OnNewProfile" IsEnabled="{Binding CanEditProfile}"/>
+                            <TextBlock Text="Cihazlar" Style="{StaticResource WorkspaceTitle}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="205"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource Card}" Padding="12" Margin="0,0,14,0">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Top" Text="Kayıtlı cihazlar" Style="{StaticResource SectionTitle}" Margin="4,3,0,12"/>
+                                    <ListBox x:Name="ProfileList" Style="{StaticResource WorkspaceList}" ItemsSource="{Binding Profiles}"
+                                             SelectedItem="{Binding SelectedProfile}" IsEnabled="{Binding CanEditProfile}"
+                                             AutomationProperties.Name="Kayıtlı cihazlar">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{Binding Host}" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </DockPanel>
+                            </Border>
+                            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <StackPanel Margin="0,0,2,1">
+                                    <Border Style="{StaticResource Card}" Padding="17">
+                                        <StackPanel>
+                                            <TextBlock Text="Bağlantı ayarları" Style="{StaticResource SectionTitle}" Margin="0,0,0,14"/>
+                                            <Grid IsEnabled="{Binding CanEditProfile}">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="72"/></Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                                </Grid.RowDefinitions>
+                                                <StackPanel Margin="0,0,10,10">
+                                                    <Label Style="{StaticResource FieldLabel}" Content="Profil adı" Target="{Binding ElementName=ProfileNameInput}"/>
+                                                    <TextBox x:Name="ProfileNameInput" MaxLength="64" Text="{Binding ProfileName, UpdateSourceTrigger=PropertyChanged}"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,10">
+                                                    <Label Style="{StaticResource FieldLabel}" Content="Kullanıcı adı" Target="{Binding ElementName=UsernameInput}"/>
+                                                    <TextBox x:Name="UsernameInput" MaxLength="64" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,10,10">
+                                                    <Label Style="{StaticResource FieldLabel}" Content="Cihaz adı veya IP adresi" Target="{Binding ElementName=HostInput}"/>
+                                                    <TextBox x:Name="HostInput" MaxLength="253" Text="{Binding Host, UpdateSourceTrigger=PropertyChanged}"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,10">
+                                                    <Label Style="{StaticResource FieldLabel}" Content="SSH portu" Target="{Binding ElementName=PortInput}"/>
+                                                    <TextBox x:Name="PortInput" MaxLength="5" Text="{Binding Port, UpdateSourceTrigger=PropertyChanged}"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Row="2" Grid.ColumnSpan="3" Margin="0,0,0,10">
+                                                    <Label Style="{StaticResource FieldLabel}" Content="Kimlik doğrulama" Target="{Binding ElementName=AuthenticationInput}"/>
+                                                    <ComboBox x:Name="AuthenticationInput" SelectedValue="{Binding Authentication}" SelectedValuePath="Tag"
+                                                              Width="165" HorizontalAlignment="Left" MinHeight="32">
+                                                        <ComboBoxItem Content="SSH anahtarı" Tag="{x:Static domain:SshAuthentication.PublicKey}"/>
+                                                        <ComboBoxItem Content="Parola" Tag="{x:Static domain:SshAuthentication.Password}"/>
+                                                    </ComboBox>
+                                                </StackPanel>
+                                                <StackPanel Grid.Row="3" Grid.ColumnSpan="3">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Label Style="{StaticResource FieldLabel}" Content="SSH sunucu açık anahtarı" Target="{Binding ElementName=HostKeyInput}"/>
+                                                        <TextBlock x:Name="HostKeyInfo" Text="ⓘ" Foreground="{StaticResource Accent}" FontSize="16" Focusable="True" Margin="7,-1,0,0"
+                                                                   AutomationProperties.Name="SSH sunucu açık anahtarı nasıl alınır?" ToolTipService.InitialShowDelay="0">
+                                                            <TextBlock.ToolTip>
+                                                                <ToolTip MaxWidth="415">
+                                                                    <TextBlock Text="Gaia konsolundan veya cihaz yöneticisinden sunucunun .pub anahtarını alın. Örneğin /etc/ssh/ssh_host_ed25519_key.pub. SHA256 parmak izini ssh-keygen -lf ile doğrulayın. Parola modunda ilk bağlantıda parmak izi gösterilir. Kullanıcı kimliği için Windows’ta ssh-keygen ile oluşturulan kullanıcı .pub anahtarı cihaz hesabına tanıtılır."
+                                                                               TextWrapping="Wrap"/>
+                                                                </ToolTip>
+                                                            </TextBlock.ToolTip>
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                    <TextBox x:Name="HostKeyInput" MaxLength="8192" FontFamily="Consolas" Text="{Binding HostPublicKey, UpdateSourceTrigger=PropertyChanged}"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <WrapPanel Margin="0,12,0,0">
+                                                <Button x:Name="SaveButton" Style="{StaticResource PrimaryButton}" Content="Profili Kaydet" Click="OnSaveProfile"
+                                                        IsEnabled="{Binding CanEditProfile}" Margin="0,0,10,0"/>
+                                                <TextBlock Text="{Binding TrustStatus}" Style="{StaticResource Meta}" VerticalAlignment="Center" Margin="0,3,0,0"/>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource Card}" Padding="17" Margin="0,12,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="Gaia sürümü" Style="{StaticResource SectionTitle}" Margin="0,0,0,9"/>
+                                            <WrapPanel Margin="0,0,0,9">
+                                                <Button x:Name="LiveButton" Content="Sürümü Sorgula" Click="OnRunSsh" IsEnabled="{Binding CanRunSsh}" Margin="0,0,6,4"/>
+                                                <Button x:Name="SampleButton" Content="Örnek Sorgu" Click="OnRunSample" IsEnabled="{Binding CanEdit}" Margin="0,0,6,4"/>
+                                                <Button Content="İptal" Click="OnCancel" IsEnabled="{Binding CanCancel}" Visibility="{Binding IsBusy, Converter={StaticResource ShowWhenTrue}}"/>
+                                            </WrapPanel>
+                                            <TextBlock Style="{StaticResource Meta}" Margin="0,0,0,8">
+                                                <Run Text="{Binding EvidenceLabel, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding ResultStatus, Mode=OneWay}"/><Run Text="  "/><Run Text="{Binding ResultTarget, Mode=OneWay}"/>
+                                            </TextBlock>
+                                            <UniformGrid Columns="2" Background="{StaticResource SurfaceAlt}">
+                                                <StackPanel Margin="10"><TextBlock Text="Sürüm" Style="{StaticResource Meta}"/><TextBlock Text="{Binding Release}" FontWeight="SemiBold"/></StackPanel>
+                                                <StackPanel Margin="10"><TextBlock Text="Build" Style="{StaticResource Meta}"/><TextBlock Text="{Binding Build}" FontWeight="SemiBold"/></StackPanel>
+                                                <StackPanel Margin="10"><TextBlock Text="Kernel" Style="{StaticResource Meta}"/><TextBlock Text="{Binding Kernel}" TextWrapping="Wrap" FontWeight="SemiBold"/></StackPanel>
+                                                <StackPanel Margin="10"><TextBlock Text="Mimari" Style="{StaticResource Meta}"/><TextBlock Text="{Binding Edition}" FontWeight="SemiBold"/></StackPanel>
+                                            </UniformGrid>
+                                            <Expander Header="Sürüm sorgusu geçmişi" Margin="0,12,0,0">
+                                                <DataGrid x:Name="HistoryGrid" ItemsSource="{Binding History}" AutoGenerateColumns="False" IsReadOnly="True"
+                                                          CanUserAddRows="False" MaxHeight="176" HeadersVisibility="Column" BorderBrush="{StaticResource Line}">
+                                                    <DataGrid.Columns>
+                                                        <DataGridTextColumn Header="Zaman" Binding="{Binding Time}" Width="1.4*"/>
+                                                        <DataGridTextColumn Header="Kaynak" Binding="{Binding Source}" Width="1.1*"/>
+                                                        <DataGridTextColumn Header="Sonuç" Binding="{Binding Status}" Width="*"/>
+                                                        <DataGridTextColumn Header="Sürüm" Binding="{Binding Release}" Width="*"/>
+                                                    </DataGrid.Columns>
+                                                </DataGrid>
+                                            </Expander>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+
+                <TabItem x:Name="TerminalTab" Header="Terminal">
+                    <Grid Margin="24,18,24,18">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <DockPanel Margin="0,0,0,15">
+                            <Button DockPanel.Dock="Right" Content="Dosya Aktar" Click="OnOpenFileWorkspace" Margin="8,0,0,0"/>
+                            <Button DockPanel.Dock="Right" Content="Modele Sor" Click="OnReviewTerminal" Margin="8,0,0,0"
+                                    IsEnabled="{Binding HasTerminalTranscript}"/>
+                            <Button x:Name="SaveTerminalButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Content="Oturumu Kaydet"
+                                    IsEnabled="{Binding HasTerminalTranscript}" Click="OnSaveTerminal"/>
+                            <TextBlock Text="Terminal" Style="{StaticResource WorkspaceTitle}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Border x:Name="CommandDraftPanel" Grid.Row="1" Visibility="Collapsed" Style="{StaticResource Card}" Padding="13" Margin="0,0,0,10">
+                            <StackPanel>
+                                <Label Style="{StaticResource FieldLabel}" Content="Komut taslağı" Target="{Binding ElementName=CommandDraftInput}"/>
+                                <TextBox x:Name="CommandDraftInput" FontFamily="Consolas" MaxHeight="91" AcceptsReturn="True" TextWrapping="Wrap"
+                                         VerticalScrollBarVisibility="Auto" TextChanged="OnDraftChanged"/>
+                                <WrapPanel HorizontalAlignment="Right" Margin="0,8,0,0">
+                                    <Button Content="Vazgeç" Click="OnCloseDraft" Margin="0,0,6,0"/>
+                                    <Button Content="Taslağı Kopyala" Click="OnCopyDraft" Margin="0,0,6,0"/>
+                                    <Button x:Name="InsertDraftButton" Content="Terminale Aktar" Style="{StaticResource PrimaryButton}"
+                                            ToolTip="Aktardıktan sonra terminalde Enter ile çalıştır." Click="OnInsertDraft"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Row="2" Style="{StaticResource Card}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/><RowDefinition Height="32"/>
+                                </Grid.RowDefinitions>
+                                <Border Background="{StaticResource Rail}" Padding="12,8" BorderBrush="#9B5840" BorderThickness="0,0,0,2">
+                                    <DockPanel>
+                                        <WrapPanel DockPanel.Dock="Right">
+                                            <Button x:Name="OpenTerminalCommandRecordButton" Style="{StaticResource ConsoleButton}" Content="Son Komut Kaydını Aç"
+                                                    Click="OnOpenTerminalCommandRecord" Margin="0,0,5,0"
+                                                    Visibility="{Binding HasLastTerminalCommandRun, Converter={StaticResource ShowWhenTrue}}"/>
+                                            <Button Style="{StaticResource ConsoleButton}" Content="Kopyala" Click="OnCopyTerminal" Margin="0,0,5,0" IsEnabled="{Binding HasTerminalTranscript}"/>
+                                            <Button Style="{StaticResource ConsoleButton}" Content="Ekranı Temizle" Click="OnClearTerminal" IsEnabled="{Binding HasTerminalTranscript}"/>
+                                        </WrapPanel>
+                                        <WrapPanel>
+                                            <Button x:Name="EnterExpertButton" Style="{StaticResource ConsoleButton}" Content="Expert’e Geç" Click="OnEnterExpert" IsEnabled="{Binding CanEnterExpert}"
+                                                    Visibility="{Binding ShowEnterExpert, Converter={StaticResource ShowWhenTrue}}" Margin="0,0,5,0"/>
+                                            <Button Style="{StaticResource ConsoleButton}" Content="Clish’e Dön" Click="OnReturnClish" IsEnabled="{Binding CanReturnClish}"
+                                                    Visibility="{Binding InExpert, Converter={StaticResource ShowWhenTrue}}" Margin="0,0,5,0"/>
+                                            <Button Style="{StaticResource ConsoleButton}" Content="Sorguyu İptal Et" Click="OnCancel" IsEnabled="{Binding CanCancel}"
+                                                    Visibility="{Binding IsBusy, Converter={StaticResource ShowWhenTrue}}"/>
+                                        </WrapPanel>
+                                    </DockPanel>
+                                </Border>
+                                <Grid Grid.Row="1" Background="{StaticResource TerminalEmptyBackground}">
+                                    <local:TerminalView x:Name="SessionTerminal" Visibility="{Binding HasTerminalTranscript, Converter={StaticResource ShowWhenTrue}}" Margin="3"/>
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <StackPanel.Style>
+                                            <Style TargetType="StackPanel">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasTerminalTranscript}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </StackPanel.Style>
+                                        <TextBlock Text="Cihaza bağlan" Foreground="{StaticResource ConsoleInk}" FontFamily="{StaticResource HeadingFont}" FontSize="25" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Bir profil seçip Bağlan’a bas." Foreground="{StaticResource RailMuted}" Margin="0,5,0,12"/>
+                                        <Button Content="Cihazları Aç" Tag="{Binding ElementName=ConnectionTab}" Click="OnNavigate"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Border x:Name="TransferredCommandPanel" Grid.Row="2" Visibility="Collapsed" Background="{StaticResource Rail}"
+                                        BorderBrush="{StaticResource RailLine}" BorderThickness="0,1,0,0" Padding="12,9">
+                                    <StackPanel>
+                                        <Label Content="Aktarılan komut" Foreground="{StaticResource RailMuted}" Padding="0,0,0,5"
+                                               Target="{Binding ElementName=TransferredCommandInput}"/>
+                                        <DockPanel>
+                                            <Button x:Name="RunTransferredButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}"
+                                                    Content="Çalıştır" Click="OnRunTransferredCommand" Margin="5,0,0,0"/>
+                                            <Button DockPanel.Dock="Right" Style="{StaticResource ConsoleButton}" Content="Vazgeç"
+                                                    Click="OnDiscardTransferredCommand" Margin="8,0,0,0"/>
+                                            <TextBox x:Name="TransferredCommandInput" FontFamily="Consolas" Background="{StaticResource Console}"
+                                                     Foreground="{StaticResource ConsoleInk}" BorderBrush="{StaticResource RailLine}" CaretBrush="#F0A36E"
+                                                     MaxLength="65535" TextChanged="OnDraftChanged" PreviewKeyDown="OnTransferredCommandKeyDown"/>
+                                        </DockPanel>
+                                        <TextBlock x:Name="TransferredModeHint" Foreground="{StaticResource ConsoleInk}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock Grid.Row="3" Foreground="{StaticResource Muted}" Margin="12,0" VerticalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="Enter gönderir  ·  Ctrl+C durdurur  ·  Ctrl+Shift+C kopyalar"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Visibility, ElementName=TransferredCommandPanel}" Value="Visible">
+                                                    <Setter Property="Text" Value="Enter çalıştırır. Çıktı Komut Kayıtları’na eklenir."/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding ExpertPasswordPending}" Value="True">
+                                                    <Setter Property="Text" Value="Expert parolasını terminale yaz ve Enter’a bas. Karakterler gösterilmez."/>
+                                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem x:Name="TroubleshootingTab" Header="Sorun Giderme">
+                    <Grid Margin="24,18,24,18">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <DockPanel Margin="0,0,0,14">
+                            <Button x:Name="OpenCommandRecordsButton" DockPanel.Dock="Right" Content="Komut Kayıtlarını Aç"
+                                    Click="OnOpenCommandRecords" IsEnabled="{Binding HasDiagnosticRuns}"/>
+                            <TextBlock Text="Sorun Giderme" Style="{StaticResource WorkspaceTitle}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="12" Margin="0,0,0,11">
+                            <StackPanel>
+                                <Expander Header="Belirtiyle Başla" IsExpanded="True" Margin="0,0,0,8">
+                                    <StackPanel Margin="0,7,0,3">
+                                        <ComboBox x:Name="GuidedFlowPicker" DisplayMemberPath="Title" SelectionChanged="OnGuidedFlowChanged"
+                                                  AutomationProperties.Name="Sorun belirtisi"/>
+                                        <StackPanel x:Name="GuidedCheckPanel" Visibility="Collapsed">
+                                            <TextBlock x:Name="GuidedCheckTitle" Style="{StaticResource SectionTitle}" TextWrapping="Wrap" Margin="0,7,0,3"/>
+                                            <TextBlock x:Name="GuidedInstruction" TextWrapping="Wrap" Margin="0,0,0,5"/>
+                                            <WrapPanel Margin="0,0,0,4">
+                                                <Button x:Name="GuidedRunButton" Content="Kontrolü Çalıştır" Click="OnGuidedRun" Margin="0,0,5,4"/>
+                                                <Button x:Name="GuidedManualButton" Content="Kendi Ölçümümle İlerle" Click="OnGuidedManual" Margin="0,0,5,4"/>
+                                                <Button x:Name="GuidedPreviousButton" Content="Önceki Kontrol" Click="OnGuidedPrevious" Margin="0,0,5,4"/>
+                                            </WrapPanel>
+                                            <Expander x:Name="GuidedEvidence" Header="Kontrol çıktısı" Visibility="Collapsed" Margin="0,0,0,5">
+                                                <TextBox x:Name="GuidedOutput" IsReadOnly="True" AcceptsReturn="True" FontFamily="Consolas"
+                                                         MaxHeight="105" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+                                            </Expander>
+                                            <WrapPanel x:Name="GuidedOutcomes"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Expander>
+                                <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/><ColumnDefinition Width="115"/></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,10,0">
+                                    <Label Style="{StaticResource FieldLabel}" Content="Konu" Target="{Binding ElementName=TopicPicker}"/>
+                                    <ComboBox x:Name="TopicPicker" ItemsSource="{Binding CatalogTopics}" SelectedItem="{Binding SelectedTopic}"
+                                              DisplayMemberPath="Name" MinHeight="32"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                    <Label Style="{StaticResource FieldLabel}" Content="Komut veya işlev ara" Target="{Binding ElementName=CatalogSearchInput}"/>
+                                    <TextBox x:Name="CatalogSearchInput" Text="{Binding CatalogSearch, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <Label Style="{StaticResource FieldLabel}" Content="Kabuk" Target="{Binding ElementName=CatalogModeInput}"/>
+                                    <ComboBox x:Name="CatalogModeInput" ItemsSource="{Binding CatalogShells}" SelectedItem="{Binding CatalogMode}" MinHeight="32"/>
+                                </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1.22*"/></Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource Card}" Padding="10" Margin="0,0,11,0">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Top" Margin="5,3,3,8">
+                                        <TextBlock Text="{Binding SelectedTopic.Name}" Style="{StaticResource SectionTitle}" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding DiagnosticCount}" Style="{StaticResource Meta}" Margin="0,3,0,0"/>
+                                        <TextBlock Text="{Binding SelectedTopic.Guide}" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,5,0,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding SelectedTopic.Name}" Value="Tümü"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                    <ListBox x:Name="DiagnosticList" Style="{StaticResource WorkspaceList}" ItemsSource="{Binding VisibleDiagnostics}"
+                                             SelectedItem="{Binding SelectedDiagnostic}" AutomationProperties.Name="Katalog komutları">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                    <TextBlock Text="{Binding Command}" FontFamily="Consolas" Foreground="{StaticResource Muted}"
+                                                               TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                                    <TextBlock Text="{Binding Mode}" Foreground="{StaticResource Accent}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </DockPanel>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource Card}" Padding="15">
+                                <Grid>
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto" MaxHeight="228"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding SelectedDiagnostic.Title, TargetNullValue=Komut seç, FallbackValue=Komut seç}"
+                                                       Style="{StaticResource SectionTitle}" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding SelectedDiagnostic.Mode}" Foreground="{StaticResource Accent}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding SelectedDiagnostic.Purpose}" TextWrapping="Wrap" Margin="0,7,0,7"/>
+                                            <TextBox Text="{Binding SelectedDiagnostic.Command, Mode=OneWay}" IsReadOnly="True" Background="{StaticResource SurfaceAlt}"
+                                                     FontFamily="Consolas" TextWrapping="Wrap" MaxHeight="75" VerticalScrollBarVisibility="Auto"
+                                                     Visibility="{Binding CanPrepareDiagnostic, Converter={StaticResource ShowWhenTrue}}" AutomationProperties.Name="Belgelenmiş komut"/>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                    <StackPanel Grid.Row="1" Margin="0,9,0,8">
+                                        <WrapPanel>
+                                            <Button x:Name="RunDiagnosticButton" Style="{StaticResource PrimaryButton}" Content="{Binding DiagnosticRunLabel}" Click="OnRunDiagnostic"
+                                                    IsEnabled="{Binding CanRunDiagnostic}" Margin="0,0,5,5"/>
+                                            <Button x:Name="PrepareDiagnosticButton" Content="Terminalde Hazırla" IsEnabled="{Binding CanPrepareDiagnostic}"
+                                                    Click="OnPrepareDiagnostic" Margin="0,0,5,5"/>
+                                            <Button Content="Üretici Belgesi" Click="OnOpenSource" Margin="0,0,5,5"
+                                                    Visibility="{Binding HasDiagnosticSource, Converter={StaticResource ShowWhenTrue}}"/>
+                                            <Button Content="İptal" Click="OnCancel" IsEnabled="{Binding CanCancel}" Margin="0,0,0,5"
+                                                    Visibility="{Binding IsBusy, Converter={StaticResource ShowWhenTrue}}"/>
+                                        </WrapPanel>
+                                        <TextBlock Text="{Binding DiagnosticActionHint}" Style="{StaticResource Meta}"/>
+                                    </StackPanel>
+                                    <Border Grid.Row="2" Background="{StaticResource SurfaceAlt}" BorderBrush="{StaticResource Line}" BorderThickness="0,2,0,0" Padding="10">
+                                        <DockPanel>
+                                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                                                <Button x:Name="SaveDiagnosticButton" DockPanel.Dock="Right" Content="Çıktıyı Kaydet" IsEnabled="{Binding HasPreviewRun}"
+                                                        Click="OnSaveDiagnosticOutput"/>
+                                                <Button DockPanel.Dock="Right" Content="Modele Sor" Click="OnReviewRecord" IsEnabled="{Binding HasPreviewRun}" Margin="0,0,5,0"/>
+                                                <TextBlock Text="Son çalıştırma" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                            <TextBlock DockPanel.Dock="Top" Text="{Binding PreviewRun.DisplayTime}" Style="{StaticResource Meta}" Margin="0,0,0,6"/>
+                                            <Grid>
+                                                <TextBlock Text="Bu komut için henüz kayıt yok." Style="{StaticResource Meta}" Margin="2"/>
+                                                <TextBox x:Name="DiagnosticPreviewOutput" Text="{Binding PreviewRun.Output, Mode=OneWay}" IsReadOnly="True" Background="{StaticResource Paper}" AcceptsReturn="True"
+                                                         VerticalContentAlignment="Top" FontFamily="Consolas" VerticalScrollBarVisibility="Auto"
+                                                         HorizontalScrollBarVisibility="Auto" Visibility="{Binding HasPreviewRun, Converter={StaticResource ShowWhenTrue}}"
+                                                         AutomationProperties.Name="Son komut çıktısı"/>
+                                            </Grid>
+                                        </DockPanel>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+
+                <TabItem x:Name="CommandRecordsTab" Header="Komut Kayıtları">
+                    <Grid Margin="24,18,24,18">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <DockPanel Margin="0,0,0,14">
+                            <Button x:Name="SaveAllCommandRecordsButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Content="Tümünü Kaydet"
+                                    IsEnabled="{Binding HasDiagnosticRuns}" Click="OnSaveAllCommandRecords"/>
+                            <TextBlock Text="Komut Kayıtları" Style="{StaticResource WorkspaceTitle}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1.3*"/></Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource Card}" Padding="11" Margin="0,0,11,0">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Top" Text="Çalıştırılan komutlar" Style="{StaticResource SectionTitle}" Margin="4,3,0,9"/>
+                                    <Grid>
+                                        <TextBlock Text="Sorun Giderme’den çalıştırdığın ve Terminal’e aktardığın komutların sonuçları burada görünür."
+                                                   Style="{StaticResource Meta}" Margin="4,5"/>
+                                        <ListBox x:Name="CommandRecordList" Style="{StaticResource WorkspaceList}" ItemsSource="{Binding DiagnosticRuns}"
+                                                 SelectedItem="{Binding SelectedCommandRun}" Visibility="{Binding HasDiagnosticRuns, Converter={StaticResource ShowWhenTrue}}"
+                                                 AutomationProperties.Name="Çalıştırılan komut kayıtları">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding Command}" FontFamily="Consolas" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                        <TextBlock Style="{StaticResource Meta}" Margin="0,4,0,0">
+                                                            <Run Text="{Binding Device, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding DisplayTime, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Text="{Binding Status}" Foreground="{StaticResource Accent}" Margin="0,2,0,0"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                    </Grid>
+                                </DockPanel>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource Card}" Padding="14">
+                                <DockPanel>
+                                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                                        <Button Content="Çıktıyı Kopyala" DockPanel.Dock="Right" Click="OnCopyOutput" IsEnabled="{Binding HasSelectedCommandRun}" Margin="8,0,0,0"/>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding SelectedCommandRun.Command, TargetNullValue=Kayıt seç, FallbackValue=Kayıt seç}"
+                                                       Style="{StaticResource SectionTitle}" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding SelectedCommandRun.Status}" Style="{StaticResource Meta}" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                    <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,9,0,0">
+                                        <Button Content="Komutu Kopyala" Click="OnCopyCommand" IsEnabled="{Binding HasSelectedCommandRun}" Margin="0,0,5,0"/>
+                                        <Button x:Name="ReviewRecordedOutputButton" Content="Modele Sor" Click="OnReviewRecord" IsEnabled="{Binding HasSelectedCommandRun}" Margin="0,0,5,0"/>
+                                        <Button Content="Terminalde Hazırla" Click="OnReuseRecordedCommand" IsEnabled="{Binding HasSelectedCommandRun}" Margin="0,0,5,0"/>
+                                        <Button x:Name="SaveCommandRecordButton" Style="{StaticResource PrimaryButton}" Content="Kaydı Kaydet"
+                                                Click="OnSaveDiagnosticOutput" IsEnabled="{Binding HasSelectedCommandRun}"/>
+                                    </WrapPanel>
+                                    <TextBox x:Name="CommandRecordOutput" Text="{Binding SelectedCommandRun.Output, Mode=OneWay}" IsReadOnly="True"
+                                             Background="{StaticResource SurfaceAlt}" AcceptsReturn="True" VerticalContentAlignment="Top" FontFamily="Consolas"
+                                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" AutomationProperties.Name="Komut kaydı çıktısı"/>
+                                </DockPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+                <TabItem x:Name="FilesTab" Header="Dosyalar ve PCAP">
+                    <Grid Margin="24,18,24,18">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <DockPanel Margin="0,0,0,12">
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding TransferDevice}" Style="{StaticResource Meta}" VerticalAlignment="Center"/>
+                            <TextBlock Text="Dosyalar ve PCAP" Style="{StaticResource WorkspaceTitle}"/>
+                        </DockPanel>
+                        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <Label Content="Cihazdaki dosya yolu" Target="{Binding ElementName=RemoteFileInput}" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="RemoteFileInput" MaxLength="4096" FontFamily="Consolas" ToolTip="/var/log/tani.tar.gz · /var/log/oturum.pcap" TextChanged="OnRemotePathChanged"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <Label Content="Protokol" Target="{Binding ElementName=TransferProtocolInput}" Style="{StaticResource FieldLabel}"/>
+                                        <ComboBox x:Name="TransferProtocolInput" SelectedIndex="0" MinHeight="32"
+                                                  ToolTip="Cihaz ve SSH hesabının erişim verdiği protokolü seçin.">
+                                            <ComboBoxItem Content="SCP"/><ComboBoxItem Content="SFTP"/>
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Grid>
+                                <WrapPanel Margin="0,8,0,0">
+                                    <Button x:Name="UploadFileButton" Content="Yükle" Click="OnUploadFile" Margin="0,0,6,3" IsEnabled="False"/>
+                                    <Button x:Name="DownloadFileButton" Content="İndir" Click="OnDownloadFile" Margin="0,0,6,3" IsEnabled="False"/>
+                                    <Button x:Name="OpenRemoteCaptureButton" Content="Cihazdaki PCAP’i Aç" Click="OnOpenRemoteCapture"
+                                            Style="{StaticResource PrimaryButton}" Margin="0,0,6,3" IsEnabled="False"/>
+                                    <Button x:Name="CancelFileWorkButton" Content="İptal" Click="OnCancelFileWork" Margin="0,0,6,3" Visibility="Collapsed"/>
+                                    <TextBlock x:Name="FileWorkStatus" Style="{StaticResource Meta}" VerticalAlignment="Center" Margin="2,0,0,3"
+                                               AutomationProperties.LiveSetting="Polite"/>
+                                </WrapPanel>
+                                <Expander x:Name="TransferAccountPanel" Header="Farklı aktarım hesabı" Margin="0,4,0,0" IsEnabled="False">
+                                    <Grid Margin="0,6,0,1">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="145"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,10,0">
+                                            <Label Content="Aynı cihazdaki kullanıcı" Target="{Binding ElementName=TransferUserInput}" Style="{StaticResource FieldLabel}"/>
+                                            <TextBox x:Name="TransferUserInput" MaxLength="64"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                            <Label Content="Kimlik doğrulama" Target="{Binding ElementName=TransferAuthInput}" Style="{StaticResource FieldLabel}"/>
+                                            <ComboBox x:Name="TransferAuthInput" SelectedIndex="0" MinHeight="32">
+                                                <ComboBoxItem Content="SSH parolası"/><ComboBoxItem Content="SSH anahtarı"/>
+                                            </ComboBox>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <Label Content="SSH / anahtar parolası" Target="{Binding ElementName=TransferKeyInput}" Style="{StaticResource FieldLabel}"/>
+                                            <PasswordBox x:Name="TransferKeyInput" MaxLength="1024" MinHeight="34" Padding="8,5" Background="{StaticResource Paper}"
+                                                         VerticalContentAlignment="Center" BorderBrush="{StaticResource Line}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Expander>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="12">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="1.3*"/><RowDefinition Height="7"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                <DockPanel Margin="0,0,0,8">
+                                    <Button x:Name="OpenLocalCaptureButton" DockPanel.Dock="Right" Content="Yerel PCAP Aç" Click="OnOpenLocalCapture" Margin="8,0,0,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Paket inceleyici" Style="{StaticResource SectionTitle}"/>
+                                        <TextBlock x:Name="CaptureStatus" Text="Bir PCAP veya PCAPNG dosyası aç." Style="{StaticResource Meta}" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel Grid.Row="1" Margin="0,0,0,6">
+                                    <Label Content="Paket filtresi" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=CaptureFilterInput}" Padding="0,5,8,0"/>
+                                    <TextBlock x:Name="CaptureMatchCount" DockPanel.Dock="Right" Style="{StaticResource Meta}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    <TextBox x:Name="CaptureFilterInput" MaxLength="250" TextChanged="OnCaptureFilterChanged"
+                                             ToolTip="IP adresi, paket numarası, protokol veya port. Örnek: TCP 443"/>
+                                </DockPanel>
+                                <DataGrid x:Name="CaptureGrid" Grid.Row="2" IsReadOnly="True" AutoGenerateColumns="False"
+                                          SelectionMode="Single" SelectionChanged="OnCapturePacketChanged" RowHeaderWidth="0"
+                                          CanUserAddRows="False" HeadersVisibility="Column" EnableRowVirtualization="True"
+                                          Background="{StaticResource Paper}" RowBackground="{StaticResource Paper}" AlternatingRowBackground="{StaticResource SurfaceAlt}"
+                                          BorderBrush="{StaticResource Line}" RowHeight="27" ColumnHeaderHeight="31" GridLinesVisibility="Horizontal"
+                                          HorizontalGridLinesBrush="{StaticResource Line}"
+                                          AutomationProperties.Name="Yakalanan paketler">
+                                    <DataGrid.ColumnHeaderStyle>
+                                        <Style TargetType="DataGridColumnHeader">
+                                            <Setter Property="Background" Value="{StaticResource SurfaceAlt}"/>
+                                            <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+                                            <Setter Property="FontWeight" Value="SemiBold"/>
+                                            <Setter Property="Padding" Value="8,0"/>
+                                        </Style>
+                                    </DataGrid.ColumnHeaderStyle>
+                                    <DataGrid.CellStyle>
+                                        <Style TargetType="DataGridCell">
+                                            <Setter Property="Padding" Value="8,0"/>
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="DataGridCell">
+                                                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                                            <ContentPresenter VerticalAlignment="Center"/>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Style.Triggers>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter Property="Background" Value="{StaticResource AccentFill}"/>
+                                                    <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGrid.CellStyle>
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="No" Binding="{Binding Number}" Width="55" MinWidth="48"/>
+                                        <DataGridTextColumn Header="Zaman (UTC)" Binding="{Binding Time}" SortMemberPath="Timestamp" Width="118" MinWidth="112"/>
+                                        <DataGridTextColumn Header="Kaynak" Binding="{Binding Source}" Width="1.1*" MinWidth="103"/>
+                                        <DataGridTextColumn Header="Hedef" Binding="{Binding Destination}" Width="1.1*" MinWidth="103"/>
+                                        <DataGridTextColumn Header="Protokol" Binding="{Binding Protocol}" Width="84" MinWidth="78"/>
+                                        <DataGridTextColumn Header="Bayt" Binding="{Binding OriginalLength}" Width="67" MinWidth="60"/>
+                                        <DataGridTextColumn Header="Bilgi" Binding="{Binding Info}" Width="*" MinWidth="138"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <GridSplitter Grid.Row="3" Height="7" HorizontalAlignment="Stretch" Background="{StaticResource SurfaceAlt}"/>
+                                <TextBox x:Name="CapturePacketDetails" Grid.Row="4" IsReadOnly="True" AcceptsReturn="True" FontFamily="Consolas"
+                                         Background="{StaticResource SurfaceAlt}" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"
+                                         HorizontalScrollBarVisibility="Auto" AutomationProperties.Name="Paket alanları ve ham baytlar"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+                <TabItem x:Name="ModelTab" Header="Model İnceleme">
+                    <Grid Margin="24,18,24,18">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <DockPanel Margin="0,0,0,12">
+                            <TextBlock DockPanel.Dock="Right" Text="Chat Completions API" Style="{StaticResource Meta}" VerticalAlignment="Center"/>
+                            <TextBlock Text="Model İnceleme" Style="{StaticResource WorkspaceTitle}"/>
+                        </DockPanel>
+                        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="12" Margin="0,0,0,10">
+                            <StackPanel x:Name="ModelSettingsPanel">
+                                <DockPanel>
+                                    <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Bottom" Margin="8,0,0,0">
+                                        <Button Content="Ollama" Click="OnUseOllama" Margin="0,0,5,0"/>
+                                        <Button Content="OpenAI" Click="OnUseOpenAi"/>
+                                    </WrapPanel>
+                                    <StackPanel>
+                                        <Label Content="Model API adresi" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ModelEndpointInput}"/>
+                                        <TextBox x:Name="ModelEndpointInput" FontFamily="Consolas" MaxLength="2048" Text="http://127.0.0.1:11434/v1/chat/completions"
+                                                 TextChanged="OnModelEndpointChanged"/>
+                                    </StackPanel>
+                                </DockPanel>
+                                <Grid Margin="0,6,0,0">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <Label Content="Model kimliği" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ModelNameInput}"/>
+                                        <TextBox x:Name="ModelNameInput" MaxLength="200"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <Label Content="API anahtarı (sağlayıcı gerektiriyorsa)" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ModelKeyInput}"/>
+                                        <PasswordBox x:Name="ModelKeyInput" MaxLength="2048" MinHeight="34" Padding="8,5" Background="{StaticResource Paper}"
+                                                     VerticalContentAlignment="Center" BorderBrush="{StaticResource Line}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource Card}" Padding="12" Margin="0,0,10,0">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Top">
+                                        <Label Content="Sorun veya soru" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=ModelQuestionInput}"/>
+                                        <TextBox x:Name="ModelQuestionInput" MaxLength="4000" AcceptsReturn="True" TextWrapping="Wrap"
+                                                 Height="62" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"/>
+                                        <DockPanel Margin="0,6,0,3">
+                                            <Button DockPanel.Dock="Right" Content="Son Durumu Al" Click="OnReviewStatus" Padding="6,3"
+                                                    ToolTip="Uygulamanın alt çubukta gösterdiği son durum veya hata mesajını al."/>
+                                            <Label Content="Gönderilecek çıktı" Style="{StaticResource FieldLabel}" VerticalAlignment="Center"
+                                                   Target="{Binding ElementName=ModelContextInput}"/>
+                                        </DockPanel>
+                                        <TextBlock x:Name="ModelContextStatus" Style="{StaticResource Meta}" Margin="0,0,0,4" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <WrapPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                                        <Button x:Name="SendModelRequestButton" Content="Modele Gönder" Click="OnSendModelRequest"
+                                                Style="{StaticResource PrimaryButton}" Margin="0,0,5,0"/>
+                                        <Button x:Name="CancelModelRequestButton" Content="İptal" Click="OnCancelModelRequest" Visibility="Collapsed"/>
+                                    </WrapPanel>
+                                    <TextBox x:Name="ModelContextInput" MaxLength="24000" AcceptsReturn="True" FontFamily="Consolas" TextWrapping="Wrap"
+                                             VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"
+                                             ToolTip="Paylaşılmasını istemediğin satırları göndermeden önce çıkar."/>
+                                </DockPanel>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource Card}" Padding="12">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,7">
+                                        <TextBlock Text="Model yanıtı" Style="{StaticResource SectionTitle}"/>
+                                        <TextBlock x:Name="ModelResponseStatus" Text="Gönderdiğin soru ve çıktı burada yanıtlanır." Style="{StaticResource Meta}"
+                                                   TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                                    </StackPanel>
+                                    <TextBox x:Name="ModelResponseOutput" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Background="{StaticResource SurfaceAlt}"
+                                             VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Model yanıtı"/>
+                                </DockPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+
+            <Border Grid.Row="1" Background="{StaticResource Paper}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="24,0">
+                <TextBlock Text="{Binding Notice}" Foreground="{StaticResource Muted}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           AutomationProperties.LiveSetting="Polite"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

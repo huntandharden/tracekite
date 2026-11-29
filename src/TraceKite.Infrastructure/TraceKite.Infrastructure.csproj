@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="TraceKite.Checks" />
+    <PackageReference Include="SSH.NET" Version="[2026.0.1]" />
+    <ProjectReference Include="../TraceKite.Application/TraceKite.Application.csproj" />
+  </ItemGroup>
+</Project>

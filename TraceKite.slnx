@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TraceKite.Application/TraceKite.Application.csproj" />
+    <Project Path="src/TraceKite.Desktop/TraceKite.Desktop.csproj" />
+    <Project Path="src/TraceKite.Domain/TraceKite.Domain.csproj" />
+    <Project Path="src/TraceKite.Infrastructure/TraceKite.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TraceKite.Checks/TraceKite.Checks.csproj" />
+  </Folder>
+</Solution>

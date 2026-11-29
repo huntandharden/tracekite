@@ -1,0 +1,2 @@
+html, body { height: 100%; margin: 0; overflow: hidden; background: #202620; }
+#terminal { position: absolute; inset: 14px 8px 14px 16px; }

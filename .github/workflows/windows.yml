@@ -1,0 +1,32 @@
+name: Windows build and package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@c2fa09f4bde5ebb9d1777cf28262a3eb3db3ced7 # v5.2.0
+        with:
+          global-json-file: global.json
+      - run: dotnet restore TraceKite.slnx --locked-mode
+      - run: dotnet build TraceKite.slnx -c Release --no-restore
+      - name: Package and verify portable updates
+        shell: pwsh
+        run: |
+          $build = './src/TraceKite.Desktop/bin/Release/net10.0-windows'
+          $zip, $checksum = ./tools/New-TraceKiteRelease.ps1 -BuildDirectory $build -OutputDirectory ./artifacts/release
+          dotnet run --project tests/TraceKite.Checks -c Release --no-build -- --portable-update .test-artifacts/updates $zip ./catalog/guide-packs/TraceKite-Rehberler-r2.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

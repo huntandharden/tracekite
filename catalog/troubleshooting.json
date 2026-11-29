@@ -1,0 +1,642 @@
+[
+  {
+    "id": "system.version",
+    "category": "Sistem",
+    "version": "R82.20",
+    "title": "Sürüm, build ve kernel",
+    "description": "Hedefin Gaia sürümünü ve platform build bilgisini kontrol edin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/System-Information-Overview.htm?TocPath=_____5",
+    "operation": "Version"
+  },
+  {
+    "id": "system.uptime",
+    "category": "Sistem",
+    "version": "R82.20",
+    "title": "Sistem çalışma süresi",
+    "description": "Beklenmedik yeniden başlama şüphesinde cihazın çalışma süresini kontrol edin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/System-Information-Overview.htm?TocPath=_____5",
+    "operation": "Uptime"
+  },
+  {
+    "id": "system.asset",
+    "category": "Sistem",
+    "version": "R82.20",
+    "title": "Donanım envanteri",
+    "description": "Appliance modeli, CPU, bellek ve depolama verilerini gösterir. Çıktı seri numarası içerebilir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Hardware-Health-Monitoring.htm",
+    "operation": "Hardware"
+  },
+  {
+    "id": "system.sensors",
+    "category": "Performans",
+    "version": "R82.20",
+    "title": "Donanım sensörleri",
+    "description": "Desteklenen appliance sensör ve sıcaklık durumlarını gösterir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Hardware-Health-Monitoring.htm",
+    "operation": "Sensors"
+  },
+  {
+    "id": "system.watchdog",
+    "category": "Sistem",
+    "version": "R82.20",
+    "title": "WatchDog süreç durumu",
+    "description": "İzlenen Check Point süreçlerini ve yeniden başlatma sayaçlarını gösterir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/Content/Topics-CLIG/SECMG/cpwd_admin-list.htm",
+    "operation": "Watchdog"
+  },
+  {
+    "id": "system.ntp",
+    "category": "Sistem",
+    "version": "R82",
+    "title": "NTP sunucuları",
+    "description": "SIC ve cluster sorunlarında zaman kaynağı konfigürasyonunu gözden geçirin.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_AdminGuide/CP_R82_Gaia_AdminGuide.pdf",
+    "operation": "NtpServers"
+  },
+  {
+    "id": "system.cpu",
+    "category": "Performans",
+    "version": "R82.20",
+    "title": "CPU ve bellek metrikleri",
+    "description": "cpstat işletim sistemi görünümünde CPU, bellek ve disk için uygun flavor seçilir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/CP_R82.20_CLI_ReferenceGuide.pdf",
+    "referenceCommand": "cpstat os"
+  },
+  {
+    "id": "system.raid",
+    "category": "Performans",
+    "version": "R82.20",
+    "title": "RAID disk senkronizasyonu",
+    "description": "Desteklenen donanımda disk ve volume durumlarını karşılaştırın.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Monitoring-RAID-Synchronization.htm",
+    "referenceCommand": "cpstat os -f raidInfo"
+  },
+  {
+    "id": "network.if",
+    "category": "Ağ ve routing",
+    "version": "R82",
+    "title": "Arayüzler ve bağlantı durumu",
+    "description": "Fiziksel ve mantıksal arayüzlerin link ve IP ayarlarını gözden geçirin.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_AdminGuide/Content/Topics-GAG/Interface-Link-Status.htm",
+    "operation": "Interfaces"
+  },
+  {
+    "id": "network.routes",
+    "category": "Ağ ve routing",
+    "version": "R82.20",
+    "title": "Gaia yönlendirme tablosu",
+    "description": "Gaia route monitor görünümünden rota ve next hop durumunu kontrol edin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_Advanced_Routing_AdminGuide/Content/Topics-GARG/Routing-Monitor.htm?TocPath=_____33",
+    "operation": "Routes"
+  },
+  {
+    "id": "network.dns",
+    "category": "Ağ ve routing",
+    "version": "R82.20",
+    "title": "Birincil DNS sunucusu",
+    "description": "Ad çözümleme sorunlarında Gaia birincil DNS yapılandırmasını sorgulayın.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Hosts-and-DNS-DNS.htm",
+    "operation": "DnsPrimary"
+  },
+  {
+    "id": "network.bgp",
+    "category": "Ağ ve routing",
+    "version": "R82.20",
+    "title": "BGP komşuluğu",
+    "description": "İç ve dış oturum davranışını, ilan edilen ve alınan rotaları üretici rehberiyle inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_Advanced_Routing_AdminGuide/Content/Topics-GARG/BGP-Sessions.htm"
+  },
+  {
+    "id": "network.ospf",
+    "category": "Ağ ve routing",
+    "version": "R82.20",
+    "title": "OSPF ve dinamik yönlendirme",
+    "description": "OSPF ve BGP için protokol filtreleriyle routing monitor sonuçlarını inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_Advanced_Routing_AdminGuide/Content/Topics-GARG/Routing-Monitor.htm?TocPath=_____33"
+  },
+  {
+    "id": "network.vrrp",
+    "category": "Ağ ve routing",
+    "version": "R82.20",
+    "title": "VRRP kümesi",
+    "description": "VRRP topolojisinin ve üyelerin durumunu üretici kurulum kılavuzuyla karşılaştırın.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Installation_and_Upgrade_Guide/Content/Topics-IUG/Installing-VRRP-Cluster.htm"
+  },
+  {
+    "id": "network.nat",
+    "category": "Bağlantı ve NAT",
+    "version": "R82",
+    "title": "NAT havuzları",
+    "description": "NAT havuzlarının dinamik routing bağlamındaki görünürlüğünü ve izleme yöntemini inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_Advanced_Routing_AdminGuide/Content/Topics-GARG/NAT-Pools-Monitoring.htm"
+  },
+  {
+    "id": "cluster.state",
+    "category": "ClusterXL",
+    "version": "R82.20",
+    "title": "Üye ve cluster durumu",
+    "description": "ClusterXL üyesinde aktif, standby ve hata durumlarını karşılaştırın.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_ClusterXL_AdminGuide/Content/Topics-CXLG/Viewing-Cluster-State.htm",
+    "operation": "ClusterState"
+  },
+  {
+    "id": "cluster.interfaces",
+    "category": "ClusterXL",
+    "version": "R82.20",
+    "title": "Küme arayüzleri",
+    "description": "Cluster, Sync ve izlenen arayüzleri seçili cluster üyesinde inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_ClusterXL_AdminGuide/Content/Topics-CXLG/Viewing-Cluster-Interfaces.htm",
+    "operation": "ClusterInterfaces"
+  },
+  {
+    "id": "cluster.pnotes",
+    "category": "ClusterXL",
+    "version": "R82.20",
+    "title": "Kritik aygıtlar ve PNOTE",
+    "description": "Üyenin Down durumunda hangi kritik bileşenlerin problem bildirdiğini kontrol edin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_ClusterXL_AdminGuide/Content/Topics-CXLG/Viewing-Critical-Devices.htm",
+    "operation": "ClusterPnotes"
+  },
+  {
+    "id": "cluster.sync",
+    "category": "ClusterXL",
+    "version": "R82.20",
+    "title": "Senkronizasyon sayaçları",
+    "description": "Üye ve VS bağlamını doğrulayarak sync hataları, sayaçlar ve tekrarları inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/CP_R82.20_CLI_ReferenceGuide.pdf",
+    "referenceCommand": "cphaprob syncstat"
+  },
+  {
+    "id": "cluster.mixed",
+    "category": "ClusterXL",
+    "version": "R82",
+    "title": "Karma sürümlü cluster tanılaması",
+    "description": "Geçiş sırasındaki Multi-Version Cluster durumlarını üretici adımlarıyla inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Installation_and_Upgrade_Guide/Content/Topics-IUG/MVC-Upgrade-Troubleshooting.htm"
+  },
+  {
+    "id": "fw.policy",
+    "category": "Firewall ve policy",
+    "version": "R82.20",
+    "title": "Yüklü güvenlik politikası",
+    "description": "Firewall üzerindeki politika adı ve yükleme bilgisini CLI başlığıyla doğrulayın.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/CP_R82.20_CLI_ReferenceGuide.pdf",
+    "referenceCommand": "fw stat"
+  },
+  {
+    "id": "fw.states",
+    "category": "Bağlantı ve NAT",
+    "version": "R82.20",
+    "title": "Firewall bağlantı tablosu özeti",
+    "description": "Bağlantı sayısı ve limit yakınlığını izlerken tablo içeriğinden önce özet görünümü değerlendirin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/CP_R82.20_CLI_ReferenceGuide.pdf",
+    "referenceCommand": "fw tab -t connections -s"
+  },
+  {
+    "id": "fw.memory",
+    "category": "Performans",
+    "version": "R82",
+    "title": "Firewall çekirdek istatistikleri",
+    "description": "Kernel bellek, connection ve synchronization metrikleri için pstat seçeneklerini inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/FWG/fw-ctl-pstat.htm",
+    "referenceCommand": "fw ctl pstat"
+  },
+  {
+    "id": "fw.capture",
+    "category": "Paket ve debug",
+    "version": "R82.20",
+    "title": "FW Monitor ile paket yolu",
+    "description": "İzleme noktaları, filtre, süre ve çıktı boyutunu seçili gateway için üretici kılavuzundan belirleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/CP_R82.20_CLI_ReferenceGuide.pdf",
+    "referenceCommand": "fw monitor"
+  },
+  {
+    "id": "fw.kernel",
+    "category": "Paket ve debug",
+    "version": "R82.20",
+    "title": "Firewall kernel debug",
+    "description": "Kernel debug profilleri ve çalışma bağlamı. Başlatma ve kapatma adımlarını sürüm kılavuzunda inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/CP_R82.20_CLI_ReferenceGuide.pdf",
+    "referenceCommand": "fw ctl debug / fw ctl kdebug"
+  },
+  {
+    "id": "fw.drop",
+    "category": "Paket ve debug",
+    "version": "R82.20",
+    "title": "Beklenmeyen paket düşüşü",
+    "description": "Bağlantının interface ve cluster durumunu kontrol edin. Gerekirse üretici FW Monitor ve kernel tanılamasına geçin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/CP_R82.20_CLI_ReferenceGuide.pdf",
+    "referenceCommand": "fw monitor / fw ctl pstat"
+  },
+  {
+    "id": "fw.securexl",
+    "category": "Performans",
+    "version": "R82.20",
+    "title": "SecureXL hızlandırma",
+    "description": "IPv4, IPv6, NAT templates ve donanım hızlandırma durumlarını inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stat.htm",
+    "referenceCommand": "fwaccel stat / fwaccel6 stat"
+  },
+  {
+    "id": "fw.corexl",
+    "category": "Performans",
+    "version": "R82.20",
+    "title": "CoreXL ve CPView",
+    "description": "Çekirdek yükü ve firewall instance metriklerini CPView ve CoreXL CLI bölümleriyle inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/CP_R82.20_CLI_ReferenceGuide.pdf",
+    "referenceCommand": "cpview / fw ctl multik stat"
+  },
+  {
+    "id": "vpn.tunnels",
+    "category": "VPN",
+    "version": "R82.20",
+    "title": "IKE/IPsec tünel durumları",
+    "description": "Tünel kurulumu sorunlarında doğru peer, community ve gateway bağlamını seçin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_SitetoSiteVPN_AdminGuide/Content/Topics-VPNSG/Tunnel-Management.htm",
+    "referenceCommand": "vpn tu list"
+  },
+  {
+    "id": "vpn.debug",
+    "category": "VPN",
+    "version": "R82.20",
+    "title": "IKE ve VPN debug",
+    "description": "IKE/VPN günlükleri için sürüme göre komut, filtre, kapsam ve kapatma adımlarını inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/CP_R82.20_CLI_ReferenceGuide.pdf",
+    "referenceCommand": "vpn debug"
+  },
+  {
+    "id": "logs.system",
+    "category": "Log ve izleme",
+    "version": "R82.10",
+    "title": "Gaia sistem syslog ayarları",
+    "description": "Sistem günlüğünün hedef, protokol ve TLS ayarlarını kontrol edin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.10/WebAdminGuides/EN/CP_R82.10_Gaia_AdminGuide/Content/Topics-GAG/System-Logging-Gaia-Clish.htm",
+    "referenceCommand": "show syslog all"
+  },
+  {
+    "id": "logs.security",
+    "category": "Log ve izleme",
+    "version": "R82.20",
+    "title": "Security ve Audit logları",
+    "description": "Log Server veya gateway üzerindeki dosya türü ve zaman aralığı seçimlerini üretici referansıyla inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/Content/Topics-CLIG/FWG/fw-log.htm",
+    "referenceCommand": "fw log"
+  },
+  {
+    "id": "logs.export",
+    "category": "Log ve izleme",
+    "version": "R82.20",
+    "title": "Log Exporter",
+    "description": "Security/Audit akışında format, hedef, kuyruk ve TLS seçeneklerini kontrol edin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_LoggingAndMonitoring_AdminGuide/Content/Topics-LMG/Log-Exporter.htm",
+    "referenceCommand": "cp_log_export"
+  },
+  {
+    "id": "backup.status",
+    "category": "Yedek ve destek",
+    "version": "R82.20",
+    "title": "Gaia yedek durumu",
+    "description": "Çalışan yedekleme veya geri yükleme işleminin durumunu sorgulayın.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Backing-Up-and-Restoring-the-System.htm",
+    "operation": "BackupStatus"
+  },
+  {
+    "id": "backup.list",
+    "category": "Yedek ve destek",
+    "version": "R82.20",
+    "title": "Gaia yedek listesi",
+    "description": "Cihazdaki yedek dosyaları ve oluşturulma zamanlarını listeleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Backing-Up-and-Restoring-the-System.htm",
+    "operation": "Backups"
+  },
+  {
+    "id": "backup.restore",
+    "category": "Yedek ve destek",
+    "version": "R82.20",
+    "title": "Yedek geri yükleme koşulları",
+    "description": "Sürüm, JHF ve hotfix eşitliğini doğrulamadan geri yükleme planlamayın.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Backing-Up-and-Restoring-the-System.htm"
+  },
+  {
+    "id": "backup.cpinfo",
+    "category": "Yedek ve destek",
+    "version": "R82.20",
+    "title": "CPInfo ve destek paketi",
+    "description": "TAC biletine eklenecek destek dosyası için cihaz bağlamı, disk alanı ve paylaşım kapsamını belirleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Roles-Extended-Commands.htm",
+    "referenceCommand": "cpinfo"
+  },
+  {
+    "id": "backup.migrate",
+    "category": "Yedek ve destek",
+    "version": "R82.20",
+    "title": "Management veritabanı taşıma",
+    "description": "Management export/import ve geçiş öncesi doğrulama adımlarını hedef sürüme göre inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Installation_and_Upgrade_Guide/Content/Topics-IUG/Upgrading-Mmgt-Server-or-Log-Server-from-R80_20-and-higher-with-Migration.htm",
+    "referenceCommand": "migrate_server"
+  },
+  {
+    "id": "mgmt.api",
+    "category": "Management",
+    "version": "R82.20",
+    "title": "Management API erişimi",
+    "description": "API Server, Trusted Clients, rol ve domain kapsamını kontrol edin. Management ve Gaia oturumlarını ayrı değerlendirin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/Content/Topics-CLIG/SECMG/Managing-Security-through-API.htm",
+    "referenceCommand": "mgmt_cli"
+  },
+  {
+    "id": "mgmt.gaiaapi",
+    "category": "Management",
+    "version": "R82.20",
+    "title": "Gaia API doğrulaması",
+    "description": "İşletim sistemi API bağlamı, rol ve hedef sürüme ait yöntemleri kontrol edin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/API-for-Gaia.htm"
+  },
+  {
+    "id": "mgmt.mds",
+    "category": "Management",
+    "version": "R82.20",
+    "title": "Multi-Domain süreçleri",
+    "description": "MDS ve Domain Management Server bağlamını belirleyin. CLI kılavuzundaki komut kapsamlarını karşılaştırın.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/CP_R82.20_CLI_ReferenceGuide.pdf",
+    "referenceCommand": "mdsstat"
+  },
+  {
+    "id": "blade.ia",
+    "category": "Software Blades",
+    "version": "R82.20",
+    "title": "Identity Awareness",
+    "description": "Kimlik kaynakları, PDP/PEP bağlamı ve Identity Sharing akışını inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_IdentityAwareness_AdminGuide/Content/Topics-IDAG/Identity-Awareness-Config-Identity-Sharing.htm?TocPath=Identity+Awareness+Environment%7CIdentity+Sharing%7C_____1",
+    "referenceCommand": "pdp / pep"
+  },
+  {
+    "id": "blade.mobile",
+    "category": "Software Blades",
+    "version": "R82.20",
+    "title": "Mobile Access",
+    "description": "Oturum ve erişim problemlerinde üreticinin Mobile Access sorun giderme adımlarını inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_MobileAccess_AdminGuide/Content/Topics-MABG/Troubleshooting.htm?TocPath=Troubleshooting+Mobile+Access%7C_____0"
+  },
+  {
+    "id": "blade.ips",
+    "category": "Software Blades",
+    "version": "R82.20",
+    "title": "IPS ve Threat Prevention",
+    "description": "Blade ve gateway bağlamı ile ilgili durum ve log bölümlerini inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/CP_R82.20_CLI_ReferenceGuide.pdf",
+    "referenceCommand": "ips stat"
+  },
+  {
+    "id": "blade.url",
+    "category": "Software Blades",
+    "version": "R82.20",
+    "title": "URL Filtering ve Application Control",
+    "description": "Yüklü policy, blade durumu ve log bağlamından başlayın.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/CP_R82.20_CLI_ReferenceGuide.pdf",
+    "referenceCommand": "cpstat blades"
+  },
+  {
+    "id": "scale.vsx",
+    "category": "VSX ve ölçeklenebilir platformlar",
+    "version": "R82.20",
+    "title": "Traditional VSX tanılaması",
+    "description": "Sorgunun fiziksel gateway, VS veya cluster üyesinde çalıştığını doğrulayın.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_VSX_AdminGuide/Content/Topics-VSXG/Troubleshooting-General-Steps.htm",
+    "referenceCommand": "vsx stat"
+  },
+  {
+    "id": "scale.vsnext",
+    "category": "VSX ve ölçeklenebilir platformlar",
+    "version": "R82.20",
+    "title": "VSNext",
+    "description": "VSNext Virtual Gateway ve uyumlu platform kapsamını kontrol edin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_VSX_AdminGuide/Content/Topics-VSXG/VSNext.htm"
+  },
+  {
+    "id": "scale.maestro",
+    "category": "VSX ve ölçeklenebilir platformlar",
+    "version": "R82.20",
+    "title": "Maestro üye ve Security Group bağlamı",
+    "description": "Orchestrator, grup ve üyelerin sürümlerini doğrulayın. gClish kapsamını belirleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_ScalablePlatforms_AdminGuide/Content/Topics-SPG/Maestro/Upgrading-Maestro-MVC-VSNext.htm"
+  },
+  {
+    "id": "scale.elastic",
+    "category": "VSX ve ölçeklenebilir platformlar",
+    "version": "R82.20",
+    "title": "ElasticXL başlangıç ve topoloji",
+    "description": "ClusterXL ve ElasticXL arasındaki cihaz, üyelik ve yönetim kapsamını inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_ScalablePlatforms_AdminGuide/Content/Topics-SPG/ElasticXL/ElasticXL-Getting-Started.htm?TocPath=Working+with+ElasticXL+Cluster+%7CGetting+Started+with+ElasticXL+Cluster%7C_____0"
+  },
+  {
+    "id": "upgrade.jhf",
+    "category": "Yedek ve destek",
+    "version": "R82.20",
+    "title": "R82.20 Jumbo Hotfix değişiklikleri",
+    "description": "Sürüm hatasını araştırırken kurulu JHF Take’i, üretici sorun kimliği ve yama notlarıyla eşleştirin.",
+    "source": "https://sc1.checkpoint.com/documents/Jumbo_HFA/R82.20/All_Resolved_Issues.html"
+  },
+  {
+    "id": "system.cpu.read",
+    "category": "Performans",
+    "version": "R82",
+    "title": "CPU kullanımı",
+    "description": "Cihazın anlık CPU ölçümlerini tek sorguyla görüntüleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/MDSG/cpstat.htm",
+    "operation": "Cpu"
+  },
+  {
+    "id": "system.memory.read",
+    "category": "Performans",
+    "version": "R82",
+    "title": "Bellek kullanımı",
+    "description": "Gaia bellek ölçümlerini kapasite ve kullanım açısından inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/MDSG/cpstat.htm",
+    "operation": "Memory"
+  },
+  {
+    "id": "system.disk.read",
+    "category": "Performans",
+    "version": "R82",
+    "title": "Disk kullanımı",
+    "description": "Gaia disk ve dosya sistemi ölçümlerini kontrol edin.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/MDSG/cpstat.htm",
+    "operation": "Disk"
+  },
+  {
+    "id": "fw.policy.read",
+    "category": "Firewall ve policy",
+    "version": "R82",
+    "title": "Politika durumu ve yükleme bilgisi",
+    "description": "Gateway üzerinde etkin Access Control policy bilgisini inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/MDSG/cpstat.htm",
+    "operation": "FirewallPolicy"
+  },
+  {
+    "id": "logs.connection.read",
+    "category": "Log ve izleme",
+    "version": "R82",
+    "title": "Gateway log bağlantısı",
+    "description": "Gateway ile log hedefi arasındaki bağlantı durumunu kontrol edin.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/MDSG/cpstat.htm",
+    "operation": "LogConnection"
+  },
+  {
+    "id": "vpn.ike.read",
+    "category": "VPN",
+    "version": "R82",
+    "title": "IKE istatistikleri",
+    "description": "VPN blade etkinse IKE ölçümlerini tek sorguda alın.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/MDSG/cpstat.htm",
+    "operation": "IkeStatistics"
+  },
+  {
+    "id": "cluster.ha.read",
+    "category": "ClusterXL",
+    "version": "R82",
+    "title": "HA istatistik özeti",
+    "description": "ClusterXL üyesindeki High Availability ölçümlerini inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/MDSG/cpstat.htm",
+    "operation": "ClusterStatistics"
+  },
+  {
+    "id": "blade.enabled.read",
+    "category": "Software Blades",
+    "version": "R82",
+    "title": "Etkin Software Blades",
+    "description": "Cihazda etkin olan blade listesini sorgulayın.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/MDSG/cpstat.htm",
+    "operation": "Blades"
+  },
+  {
+    "id": "blade.ips.read",
+    "category": "Software Blades",
+    "version": "R82",
+    "title": "IPS sayaçları",
+    "description": "IPS blade etkinse istatistiklerini inceleyin.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/MDSG/cpstat.htm",
+    "operation": "IpsStatistics"
+  },
+  {
+    "id": "mgmt.log.read",
+    "category": "Management",
+    "version": "R82",
+    "title": "Management Log Server durumu",
+    "description": "Bu işlemi ilgili Management Server bağlamında çalıştırın.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/Content/Topics-CLIG/MDSG/cpstat.htm",
+    "operation": "ManagementLogServer"
+  },
+  {
+    "id": "release.r7710",
+    "category": "Sürüm kaynakları",
+    "version": "R77.10",
+    "title": "R77.10 tarihî destek bilgisi",
+    "description": "Üreticinin R77.10 için yayımladığı yaşam döngüsü kaydı.",
+    "source": "https://www.checkpoint.com/support-services/support-life-cycle-policy/"
+  },
+  {
+    "id": "release.r7720",
+    "category": "Sürüm kaynakları",
+    "version": "R77.20",
+    "title": "R77.20 Gaia geçiş başvurusu",
+    "description": "R77.20 Gaia’dan R77.30’a üretici güncelleme kaydı. Tarihî kaynak.",
+    "source": "https://support.checkpoint.com/results/download/41380"
+  },
+  {
+    "id": "release.r7730",
+    "category": "Sürüm kaynakları",
+    "version": "R77.30",
+    "title": "R77.30 ve R80.10 cihaz geçişi",
+    "description": "Eski appliance görüntü yönetimi ve sürümler arası farklılıklar. Tarihî kaynak.",
+    "source": "https://sc1.checkpoint.com/documents/Appliances/PDF/CP_Appliances_R77.30_R80.10_ImageManagement.pdf"
+  },
+  {
+    "id": "release.r8010",
+    "category": "Sürüm kaynakları",
+    "version": "R80.10",
+    "title": "R80.10 platform ve görüntü yönetimi",
+    "description": "R80.10 appliance başlangıç ve geçiş bağlamı. Tarihî kaynak.",
+    "source": "https://sc1.checkpoint.com/documents/Appliances/PDF/CP_Appliances_R77.30_R80.10_ImageManagement.pdf"
+  },
+  {
+    "id": "release.r8020",
+    "category": "Sürüm kaynakları",
+    "version": "R80.20",
+    "title": "R80.20 Gaia yönetim rehberi",
+    "description": "Ağ, sistem ve Gaia CLI başlıklarının R80.20 karşılıkları.",
+    "source": "https://sc1.checkpoint.com/documents/R80.20_GA/WebAdminGuides/EN/CP_R80.20_Gaia_AdminGuide/toc.htm"
+  },
+  {
+    "id": "release.r8030",
+    "category": "Sürüm kaynakları",
+    "version": "R80.30",
+    "title": "R80.30 Gaia sistem yönetimi",
+    "description": "R80.30 dönemindeki sistem ayarı ve izleme başlıkları.",
+    "source": "https://sc1.checkpoint.com/documents/R80.30/WebAdminGuides/EN/CP_R80.30_Gaia_AdminGuide/214722.htm"
+  },
+  {
+    "id": "release.r8040",
+    "category": "Sürüm kaynakları",
+    "version": "R80.40",
+    "title": "R80.40 CLI referansı",
+    "description": "R80.40 komut ailesi ve sözdizimi.",
+    "source": "https://sc1.checkpoint.com/documents/R80.40/WebAdminGuides/EN/CP_R80.40_CLI_ReferenceGuide/CP_R80.40_CLI_ReferenceGuide.pdf"
+  },
+  {
+    "id": "release.r81",
+    "category": "Sürüm kaynakları",
+    "version": "R81",
+    "title": "R81 Gaia yönetim rehberi",
+    "description": "R81 Gaia yönetim yöntemleri ve komut bağlamı.",
+    "source": "https://sc1.checkpoint.com/documents/R81/WebAdminGuides/EN/CP_R81_Gaia_AdminGuide/CP_R81_Gaia_AdminGuide.pdf"
+  },
+  {
+    "id": "release.r8110",
+    "category": "Sürüm kaynakları",
+    "version": "R81.10",
+    "title": "R81.10 CLI referansı",
+    "description": "R81.10 komut sözdizimi, rol, platform ve bağlam farkları.",
+    "source": "https://sc1.checkpoint.com/documents/R81.10/WebAdminGuides/EN/CP_R81.10_CLI_ReferenceGuide/CP_R81.10_CLI_ReferenceGuide.pdf"
+  },
+  {
+    "id": "release.r8120",
+    "category": "Sürüm kaynakları",
+    "version": "R81.20",
+    "title": "R81.20 CLI referansı",
+    "description": "R81.20 komut sözdizimi, rol, platform ve bağlam farkları.",
+    "source": "https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_CLI_ReferenceGuide/CP_R81.20_CLI_ReferenceGuide.pdf"
+  },
+  {
+    "id": "release.r82",
+    "category": "Sürüm kaynakları",
+    "version": "R82",
+    "title": "R82 CLI referansı",
+    "description": "R82 komut sözdizimi, rol, platform ve bağlam farkları.",
+    "source": "https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_CLI_ReferenceGuide/CP_R82_CLI_ReferenceGuide.pdf"
+  },
+  {
+    "id": "release.r8210",
+    "category": "Sürüm kaynakları",
+    "version": "R82.10",
+    "title": "R82.10 CLI referansı",
+    "description": "R82.10 komut sözdizimi, rol, platform ve bağlam farkları.",
+    "source": "https://sc1.checkpoint.com/documents/R82.10/WebAdminGuides/EN/CP_R82.10_CLI_ReferenceGuide/CP_R82.10_CLI_ReferenceGuide.pdf"
+  },
+  {
+    "id": "release.r8220",
+    "category": "Sürüm kaynakları",
+    "version": "R82.20",
+    "title": "R82.20 CLI referansı",
+    "description": "R82.20 komut sözdizimi, rol, platform ve bağlam farkları.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_CLI_ReferenceGuide/CP_R82.20_CLI_ReferenceGuide.pdf"
+  },
+  {
+    "id": "release.lifecycle",
+    "category": "Sürüm kaynakları",
+    "version": "Tüm sürümler",
+    "title": "Üretici destek yaşam döngüsü",
+    "description": "R77 sonrası sürümlerin destek durumunu ve tarihî yaşam döngüsünü kontrol edin.",
+    "source": "https://www.checkpoint.com/support-services/support-life-cycle-policy/"
+  }
+]

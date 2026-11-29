@@ -1,0 +1,24 @@
+<UserControl x:Class="TraceKite.Desktop.TerminalView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wv="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+             IsVisibleChanged="OnVisibilityChanged" Loaded="OnLoaded">
+    <Grid Background="{StaticResource Console}">
+        <TextBlock x:Name="SurfaceMessage" Foreground="{StaticResource RailMuted}" Text="Terminal hazırlanıyor…" Margin="16"/>
+        <wv:WebView2 x:Name="Surface" Visibility="Hidden" DefaultBackgroundColor="#202620"/>
+        <DockPanel x:Name="Fallback" Visibility="Collapsed" Margin="12">
+            <TextBlock DockPanel.Dock="Top" Text="Satır modu · Enter gönderir, Ctrl+C durdurur" Foreground="{StaticResource RailMuted}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+            <Grid DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                <TextBox x:Name="FallbackInput" Background="#31382B" Foreground="{StaticResource ConsoleInk}" CaretBrush="#F0A36E"
+                         BorderBrush="#666350" FontFamily="Consolas" PreviewKeyDown="OnFallbackKeyDown"
+                         AutomationProperties.Name="Terminal komutu"/>
+                <PasswordBox x:Name="FallbackPassword" Visibility="Collapsed" Background="#31382B" Foreground="{StaticResource ConsoleInk}" CaretBrush="#F0A36E"
+                             BorderBrush="#666350" FontFamily="Consolas" MinHeight="34" Padding="8,5" MaxLength="1024"
+                             PreviewKeyDown="OnFallbackPasswordKeyDown" AutomationProperties.Name="Terminal Expert parolası"/>
+            </Grid>
+            <TextBox x:Name="FallbackOutput" IsReadOnly="True" AcceptsReturn="True" FontFamily="Consolas" Background="{StaticResource Console}"
+                     Foreground="{StaticResource ConsoleInk}" BorderThickness="0" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Auto" AutomationProperties.Name="Terminal çıktısı"/>
+        </DockPanel>
+    </Grid>
+</UserControl>

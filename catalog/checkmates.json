@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "cases": [
+    {
+      "id": "module-ports",
+      "workflow": "link",
+      "title": "Sadece bazı Check Point bileşenleri birbirine erişemiyor",
+      "symptom": "Yönetim, log sunucusu ya da ağ geçidi arasındaki bir işlem zaman aşımına uğruyor.",
+      "check": "Önce başarısız işlemin hangi bileşen tarafından başlatıldığını belirle. Kaynak, hedef ve yönü tablodaki ilgili satırla karşılaştır. Ardından aynı akışı güvenlik duvarı kayıtlarında doğrula.",
+      "outcome": "Topluluk başlığı R8x bileşenlerinin hangi yönde hangi hizmetlerle haberleştiğini bir araya getiriyor. Portun uygunluğunu kendi ürün rolün ve sürümün için doğrula.",
+      "source": "https://community.checkpoint.com/t5/Firewall-Security-Management/R8x-Ports-Used-for-Communication-by-Various-Check-Point-Modules/td-p/38153"
+    },
+    {
+      "id": "rx-drops",
+      "workflow": "loss",
+      "title": "RX drop sayısı artıyor ve gecikme hissediliyor",
+      "symptom": "Bir arayüzde kayıp sayacı yükseliyor ve kullanıcılar aynı zaman aralığında yavaşlık bildiriyor.",
+      "check": "İki kısa aralıkta sayaç farkını karşı uçla karşılaştır. Artış aynı bağlantıda yoğunlaşıyorsa CRC, hız ve port durumuna da bak. Ardından fiziksel bağlantıyı tek değişiklikle sınayıp yeniden ölç.",
+      "outcome": "Vakayı açan kişi kablo değişiminden sonra gecikmenin düzeldiğini bildirdi.",
+      "source": "https://community.checkpoint.com/t5/General-Topics/High-RX-Drops-Observed/td-p/252720"
+    },
+    {
+      "id": "busy-slow-path",
+      "workflow": "slow",
+      "title": "CPU pikinde slow path de artıyor",
+      "symptom": "CPU, slow path ve kayıp sayaçları aynı zaman aralığında artıyor gibi görünüyor.",
+      "check": "Pik öncesi ve sırasındaki paket hızını, slow path oranını ve düşen paket sayısını eş zamanlı karşılaştır. Önce toplam yükün mü, yoksa yol dağılımının mı değiştiğini belirle.",
+      "outcome": "Kabul edilen incelemede giriş trafiği ile düşüşler birlikte artarken trafiğin çoğunun hızlandırılmış yolda kaldığı görüldü.",
+      "source": "https://community.checkpoint.com/t5/General-Topics/High-CPU-Load-while-packets-processed-through-slow-path/m-p/81122"
+    },
+    {
+      "id": "ccp-flaps",
+      "workflow": "cluster",
+      "title": "Küme üyesi kısa sürelerle durum değiştiriyor",
+      "symptom": "ClusterXL üyesi tekrar tekrar durum değiştiriyor ve monitörlerde CCP ya da PNOTE uyarıları görünüyor.",
+      "check": "İki üyenin PNOTE zamanını, CCP tarafındaki kayıp belirtilerini, CPU yükünü ve Jumbo Hotfix Take bilgisini karşılaştır. Sürümle ilişkili bir bulgu varsa Check Point sürüm notlarıyla doğrula.",
+      "outcome": "Kabul edilen yanıtlar CCP kaybını, PNOTE değişimini ve yükü birlikte inceleyerek olası nedeni daralttı.",
+      "source": "https://community.checkpoint.com/t5/Firewall-Security-Management/ClusterXL-HA-issue/m-p/265084"
+    },
+    {
+      "id": "vpn-invalid-id",
+      "workflow": "vpn",
+      "title": "IPsec günlüğünde invalid ID görünüyor",
+      "symptom": "VPN görüşmesi başlıyor fakat trafik seçicisi yaratılırken hata görülüyor.",
+      "check": "Hata saatindeki yerel ve uzak seçicileri iki uçtan al. Ağ adreslerini, maskeleri ve yönü karşılaştır. Aynı alt ağların iki tarafta ters yönde tanımlandığını doğrula.",
+      "outcome": "Vakayı açan kişi şifreleme alanı uyuşmazlığını doğruladı.",
+      "source": "https://community.checkpoint.com/t5/Firewall-Security-Management/IPSec-VPN-invalid-id-error/td-p/175319"
+    },
+    {
+      "id": "unexpected-proxy-arp",
+      "workflow": "policy",
+      "title": "Ağ geçidi beklenmeyen adresler için ARP yanıtı veriyor",
+      "symptom": "Bir arayüz, değişiklikten sonra kendisine ait görünmeyen adresler için cevap veriyor.",
+      "check": "Yanıt verilen adresleri ve arayüzü belirle. NAT nesnesinin adres aralığını ve otomatik NAT türünü, kurulmuş politikanın hedefiyle birlikte incele.",
+      "outcome": "Vakada geniş bir ağ nesnesinde yanlışlıkla otomatik Static NAT seçildiği bulundu ve nesnenin NAT türü düzeltildi.",
+      "source": "https://community.checkpoint.com/t5/Firewall-Security-Management/some-interfaces-started-acting-as-proxy-arp/m-p/283600"
+    },
+    {
+      "id": "nat-install-target",
+      "workflow": "policy",
+      "title": "Manuel NAT çalışıyor, otomatik NAT devreye girmiyor",
+      "symptom": "Aynı çeviri manuel kuralda çalışıyor. Özellikle ağ geçidi değiştikten sonra otomatik kural etkisiz.",
+      "check": "Otomatik NAT nesnesindeki kurulum hedefi ile yeni ağ geçidini karşılaştır. Oluşturulan kuralı ve politikanın gerçekten hangi cihaza kurulduğunu doğrula.",
+      "outcome": "Vakayı açan kişi kurulum hedefini yeni ağ geçidine güncelledikten sonra otomatik NAT’ın çalıştığını bildirdi.",
+      "source": "https://community.checkpoint.com/t5/Firewall-Security-Management/Please-help-me-understand-this-NAT-behavior/m-p/280889"
+    },
+    {
+      "id": "missing-siem-fields",
+      "workflow": "logs",
+      "title": "SIEM’de hedef IP ya da port boş görünüyor",
+      "symptom": "Check Point kaydında görülen alanlar QRadar’a ulaşan bazı olaylarda eksik.",
+      "check": "Aynı bağlantının ilk olayını ve sonraki güncellemelerini ham olarak karşılaştır. Bilginin ihracat biçiminde mi, yoksa SIEM ayrıştırmasında mı kaybolduğunu doğrula.",
+      "outcome": "Vakada Log Exporter’ın semi-unified biçimine geçildiğinde eksik alanlar düzeldi.",
+      "source": "https://community.checkpoint.com/t5/Firewall-Security-Management/Fields-dstination-ip-ports-missing-in-raw-logs-sent-to-QRadar/td-p/113400"
+    },
+    {
+      "id": "exporter-mapping",
+      "workflow": "logs",
+      "title": "Yükseltme sonrası Log Exporter eşleme hatasıyla duruyor",
+      "symptom": "Yükseltmeden sonra exporter başlamıyor ve günlükte XML eşleme hatası görülüyor.",
+      "check": "İlk hata satırını, Jumbo Hotfix Take’i, exporter biçimini ve son başarılı dışa aktarma saatini kaydet. Kendi sürümün için düzeltme kaydını ve servis durumunu eşleştir.",
+      "outcome": "Vakayı açan kişi R82.10 kurulumunda ilgili Take’e geçip exporter’ı yeniden oluşturduğunda aktarımın geri geldiğini bildirdi.",
+      "source": "https://community.checkpoint.com/t5/Firewall-Security-Management/Log-Exporter-stopped-working-in-R82-10-T50/m-p/284581"
+    },
+    {
+      "id": "url-gateway-updates",
+      "workflow": "blades",
+      "title": "URL kategorileri kural uygulanmasına rağmen çalışmıyor",
+      "symptom": "Yönetimde imza güncel görünüyor ancak ağ geçidinde sınıflandırma beklenen sonucu vermiyor.",
+      "check": "Yönetim ve ağ geçidindeki güncelleme sürümünü ve zamanını karşılaştır. Ağ geçidinde isim çözümlemesini ve güncelleme durumunu kontrol ederek farkın nerede başladığını belirle.",
+      "outcome": "Kabul edilen yanıtta güncellemelerin ağ geçidine ulaşmadığı, DNS ve çalışan veritabanı düzeltilince işlevin geri geldiği bildirildi.",
+      "source": "https://community.checkpoint.com/t5/Firewall-Security-Management/Application-and-Url-filtering-not-working/m-p/53803"
+    }
+  ]
+}

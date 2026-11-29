@@ -1,0 +1,2263 @@
+[
+  {
+    "id": "max-power-baseline",
+    "category": "Performans ölçümü",
+    "version": "Max Power · 2015",
+    "title": "Performans ölçüm planı",
+    "description": "Belirtiyi gecikme, gecikme değişkenliği, kayıp, throughput ya da yeni bağlantı hızı olarak tanımla. İki uç ve aradaki cihazları kaydet. Aynı akış, saat ve yük altında değişiklik öncesi ve sonrası ölçümü karşılaştır. Tek seferde bir değişkeni değiştir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/Introduction-to-Performance-Tuning.htm",
+    "performance": {
+      "chapter": 1,
+      "pages": "1–6, 17, 299–300",
+      "use": "Guide"
+    }
+  },
+  {
+    "id": "max-power-load-shape",
+    "category": "Performans ölçümü",
+    "version": "Max Power · 2015",
+    "title": "Trafik türüne uygun performans testi",
+    "description": "Akış başına hız ile toplam throughput ve saniyedeki yeni oturum sayısını ayrı ölç. Paket boyutu, yön, eşzamanlı akış, TCP/UDP, TLS/VPN ve açık blade’leri kaydet. Trafik üreten uçtaki disk, CPU veya NIC de ölçümü sınırlayabilir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/Introduction-to-Performance-Tuning.htm",
+    "performance": {
+      "chapter": 1,
+      "pages": "4–6, 159–170, 229–234",
+      "use": "Guide"
+    }
+  },
+  {
+    "id": "max-power-packet-path-nic",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Paketin NIC’den çekirdeğe yolu",
+    "description": "Sürücü, RX halkası, interrupt ve yazılım kuyruğu arasında oluşan kayıpları ayır. Aynı zaman diliminde NIC, çekirdek ve fiziksel switch portu sayaçlarını karşılaştır.",
+    "performance": {
+      "chapter": 1,
+      "pages": "6–9, 14",
+      "use": "Guide",
+      "relatedCommands": [
+        "netstat -ni",
+        "cat /proc/interrupts"
+      ]
+    }
+  },
+  {
+    "id": "max-power-path-hop-inventory",
+    "category": "Performans ölçümü",
+    "version": "Max Power · 2015",
+    "title": "Atlama envanteri ve darboğaz ayrımı",
+    "description": "Gidiş ve dönüş yollarını ayrı yaz. Aşırı yük, port hatası, buffer kaybı ve yeniden başlama sinyallerini iki tarafta karşılaştır. Ara bir atlamanın ICMP yanıt vermemesi tek başına uçtan uca kayıp kanıtı değildir.",
+    "performance": {
+      "chapter": 1,
+      "pages": "9–14, 300",
+      "use": "Guide",
+      "relatedCommands": [
+        "netstat -rnv"
+      ]
+    }
+  },
+  {
+    "id": "max-power-observability",
+    "category": "Performans ölçümü",
+    "version": "Max Power · 2015",
+    "title": "Aralıklı sorunlarda gözlem penceresi",
+    "description": "Arıza saatini ve saat dilimini not et. Monitor geçmişi ile yerel sayaçları eşleştir. R82.20 CPView, sistem ve blade yükü için güncel görünüm sağlar.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CPView.htm",
+    "performance": {
+      "chapter": 1,
+      "pages": "15–17, 72–84",
+      "use": "Guide"
+    }
+  },
+  {
+    "id": "max-power-pathping",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Windows yol ve kayıp gözlemi",
+    "description": "Yönetilen Windows istemcisinden uçtan uca ve hop bazlı gecikme/kayıp ölç. ICMP oran sınırlaması ve farklı dönüş yolları sonuçları etkileyebilir. Test hedefini kendi ağında seç.",
+    "referenceCommand": "pathping <hedef>",
+    "performance": {
+      "chapter": 1,
+      "pages": "9–10, 306–307",
+      "use": "NeighborDevice"
+    }
+  },
+  {
+    "id": "max-power-traceroute",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Gaia yön izleme",
+    "description": "İzinli hedefe Gaia Expert oturumundan gidiş yolunu izle. Windows istemcisinde tracert kullanılır. Ters yolu ayrı uçtan ölç.",
+    "referenceCommand": "traceroute <hedef>",
+    "performance": {
+      "chapter": 1,
+      "pages": "9–10, 306",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-cdp-view",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "CDP komşusunu yakalama",
+    "description": "Yetkili Ethernet arayüzünde CDP komşuluğunu kısa yakalamayla doğrula. Wireshark’ta hedef MAC 01:00:0c:cc:cc:cc ile filtrelenebilir. Çıktı cihaz kimliği içerebilir.",
+    "referenceCommand": "tcpdump -c 20 -vn -i <arayuz> 'ether[20:2] == 0x2000'",
+    "performance": {
+      "chapter": 1,
+      "pages": "10–12, 308",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-cisco-cdp",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Cisco komşuluk envanteri",
+    "description": "Cisco IOS üzerinde fiziksel yol ve port eşleşmesini LLDP veya CDP komşuluklarıyla doğrula. Kaydı cihazlar arası ağ haritasına işle.",
+    "referenceCommand": "show cdp neighbors",
+    "performance": {
+      "chapter": 1,
+      "pages": "12, 318",
+      "use": "NeighborDevice"
+    }
+  },
+  {
+    "id": "max-power-cisco-buffers",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Cisco buffer ve kaynak darboğazı",
+    "description": "Komşu IOS cihazında buffer misses, başarısız tahsis, port sayaçları ve CPU yükünü olay saatiyle ilişkilendir. Port, CPU ve sürüm/uptime için IOS’un gösterim komutlarını aynı oturumda ayrı kontrol et.",
+    "referenceCommand": "show buffers",
+    "performance": {
+      "chapter": 1,
+      "pages": "13, 113, 318",
+      "use": "NeighborDevice"
+    }
+  },
+  {
+    "id": "max-power-cisco-port",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Cisco arayüz hata ve geçiş sayaçları",
+    "description": "Her linkin switch tarafında giriş/çıkış hatalarını, overruns ve carrier transitions artışını ölç. Gaia tarafındaki sayaçlarla aynı zaman aralığını karşılaştır.",
+    "referenceCommand": "show interface",
+    "performance": {
+      "chapter": 1,
+      "pages": "13, 25, 318",
+      "use": "NeighborDevice"
+    }
+  },
+  {
+    "id": "max-power-cisco-health",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Cisco CPU ve çalışma süresi",
+    "description": "Ağ cihazında show processes cpu ile yükü, show version ile çalışma süresini ve beklenmeyen yeniden başlama ihtimalini kontrol et. Sürümün IOS/IOS XE olduğundan emin ol.",
+    "performance": {
+      "chapter": 1,
+      "pages": "13, 318",
+      "use": "NeighborDevice"
+    }
+  },
+  {
+    "id": "max-power-rx-three",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "RX-ERR, RX-DRP ve RX-OVR ayrımı",
+    "description": "RX-ERR artışı fiziksel veya sürücü hatasına, RX-OVR alım tarafı kaynak baskısına işaret edebilir. RX-DRP için kablo, RX halkası, kuyruk, protokol ve VLAN olasılıklarını ayrı doğrula. Kümülatif sayaç yerine örnekler arası farkı kullan.",
+    "performance": {
+      "chapter": 1,
+      "pages": "13–15, 23–29, 112–116, 304",
+      "use": "Guide",
+      "relatedCommands": [
+        "netstat -ni"
+      ]
+    }
+  },
+  {
+    "id": "max-power-nic-driver",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "NIC sürücüsü ve donanım desteği",
+    "description": "NIC modelini, sürücü ve firmware sürümünü envantere al. Arayüzün gerçek hızını ve özelliklerini sürücünün desteklediği değerlerle karşılaştır. Kitaptaki donanım markası tercihlerini güncel HCL’nin yerine kullanma.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Physical-Interfaces.htm",
+    "performance": {
+      "chapter": 2,
+      "pages": "19–22, 303",
+      "use": "Guide",
+      "relatedCommands": [
+        "ethtool -i VALUE"
+      ]
+    }
+  },
+  {
+    "id": "max-power-nic-link",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Anlaşılmış link hızı, duplex ve bağlantı durumu",
+    "description": "Gaia ve switch portunda gerçek hız, duplex, autoneg ve link durumunu karşılaştır. Hata ve carrier artışlarını iki uçta aynı zaman aralığında değerlendir.",
+    "referenceCommand": "ethtool <arayuz>",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Physical-Interfaces.htm",
+    "performance": {
+      "chapter": 2,
+      "pages": "22–31, 303",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-all-links",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Tüm portların hız ve duplex envanteri",
+    "description": "Kitaptaki döngü örneği yerine Gaia arayüz özetinden portları listele ve şüpheli fiziksel portlarda ethtool ile karşı ucu kıyasla. Yönetim, senkronizasyon ve veri portlarını ayrı değerlendir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Physical-Interfaces.htm",
+    "performance": {
+      "chapter": 2,
+      "pages": "21–23, 303",
+      "use": "Guide",
+      "relatedCommands": [
+        "show interfaces all"
+      ]
+    }
+  },
+  {
+    "id": "max-power-carrier",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Carrier geçişi ve fiziksel link kararlılığı",
+    "description": "Flap ve carrier değişimlerini uptime ve bakım olayıyla ilişkilendir. Kablo, optik modül, FEC ve iki uç portu tek tek doğrula. Bir sayaç sıfırlandıysa başlangıç noktasını yeniden kaydet.",
+    "performance": {
+      "chapter": 2,
+      "pages": "23–26, 304",
+      "use": "Guide",
+      "relatedCommands": [
+        "show interfaces all"
+      ]
+    }
+  },
+  {
+    "id": "max-power-nic-errors",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "NIC sürücüsüne özgü hata ve pause sayaçları",
+    "description": "ethtool -S çıktısında CRC, frame, missed/no-buffer ve RX/TX pause alanlarını sürücüye göre yorumla. Etiketlerin anlamını sürücü belgelerinden doğrula ve komşu port sayaçlarıyla karşılaştır.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Physical-Interfaces.htm",
+    "performance": {
+      "chapter": 2,
+      "pages": "26–29, 113–116, 303",
+      "use": "Guide",
+      "relatedCommands": [
+        "ethtool -S VALUE"
+      ]
+    }
+  },
+  {
+    "id": "max-power-flow-control",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Ethernet flow control kararı",
+    "description": "Pause artışını mikro patlama ve doygunlukla ilişkilendir. Değişiklik gerekiyorsa iki uçta tasarım uyumunu, head-of-line blocking etkisini ve geri dönüşü incele. Fiziksel hata sebebini önce gider.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Physical-Interfaces.htm",
+    "performance": {
+      "chapter": 2,
+      "pages": "25–29, 32",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "ethtool -a VALUE"
+      ]
+    }
+  },
+  {
+    "id": "max-power-speed-duplex",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Hız ve duplex değişikliği değerlendirmesi",
+    "description": "İki ucun desteklediği hız ve autoneg ayarını karşılaştır. Kitaptaki SecurePlatform örneği tarihîdir. Gaia’da fiziksel arayüz belgesi, bakım penceresi ve yönetim yolu üzerinden geri dönüş koşulu ile ilerle.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Physical-Interfaces.htm",
+    "performance": {
+      "chapter": 2,
+      "pages": "29–32, 303, 305",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-bonding",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Arayüz kapasitesi, bonding ve akış dağılımı",
+    "description": "Kararlı RX overrun görülüyorsa toplam port kapasitesini ve trafiğin tek akışa yığılmasını doğrula. Bond üyesi, hash politikası ve switch tarafındaki LAG/LACP ile failover davranışını birlikte değerlendir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Physical-Interfaces.htm",
+    "performance": {
+      "chapter": 2,
+      "pages": "26–29, 32",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-stp-root",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "STP kök değişimi ve topoloji dalgalanması",
+    "description": "Root bridge kimliği, topology change sayacı ve son değişen bağlantıyı switch’lerden doğrula. Sorun firewall’da görünse de özellikle flap ve beklenmeyen kök değişimi için iki taraflı zaman çizelgesi çıkar.",
+    "performance": {
+      "chapter": 3,
+      "pages": "33–38, 54, 308, 318",
+      "use": "Guide"
+    }
+  },
+  {
+    "id": "max-power-stp-capture",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "BPDU gözlemi",
+    "description": "Yetkili fiziksel arayüzde kısa BPDU yakalamasıyla STP kontrol trafiğini kontrol et. BPDU yokluğu tek başına STP’nin kapalı olduğunu kanıtlamaz.",
+    "referenceCommand": "tcpdump -c 20 -vvv -ni <arayuz> stp",
+    "performance": {
+      "chapter": 3,
+      "pages": "35–37, 308",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-cisco-stp-detail",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Cisco STP ayrıntıları",
+    "description": "Komşu switch üzerinde root bridge, port durumu ve topology change zamanlarını kontrol et.",
+    "referenceCommand": "show spanning-tree detail",
+    "performance": {
+      "chapter": 3,
+      "pages": "35–38, 318",
+      "use": "NeighborDevice"
+    }
+  },
+  {
+    "id": "max-power-cisco-stp-summary",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Cisco STP özet durumu",
+    "description": "Root/BPDU koruma durumu ve STP türünü topoloji tasarımıyla karşılaştır. Gerekirse bağlı portun running-config çıktısını ayrıca incele.",
+    "referenceCommand": "show spanning-tree summary",
+    "performance": {
+      "chapter": 3,
+      "pages": "36–38, 318",
+      "use": "NeighborDevice"
+    }
+  },
+  {
+    "id": "max-power-cisco-port-config",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Cisco port ayarları",
+    "description": "Bağlı IOS portunun yapılandırmasında edge modu, trunk/access ve güvenlik özelliklerini doğrula. Bu sorguyu komşu switch oturumundan yap.",
+    "referenceCommand": "show run interface <arayuz>",
+    "performance": {
+      "chapter": 3,
+      "pages": "37–38, 318",
+      "use": "NeighborDevice"
+    }
+  },
+  {
+    "id": "max-power-edge-port",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Edge port ve BPDU koruması",
+    "description": "PortFast/edge ile BPDU Guard veya Root Guard kararını port rolüne göre ver. Firewall köprüleme yapıyorsa ya da port uplink ise edge ayarını yalnızca L2 tasarımı doğrulandıktan sonra düşün.",
+    "performance": {
+      "chapter": 3,
+      "pages": "36–38, 54",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-route-consistency",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Rota yakınsaması ve çift varsayılan ağ geçidi",
+    "description": "Gaia rotası ile Expert veri düzlemi görünümünü ve komşu yönlendiriciyi karşılaştır. Çift varsayılan çıkışı, metrikleri, OSPF yakınsamasını ve geri dönüş yolunu kaydet. Yönlendirici ile firewall arasındaki transit VLAN’ı uç sistemlerden ayırmayı tasarım düzeyinde değerlendir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_Advanced_Routing_AdminGuide/Content/Topics-GARG/Routing-Options-Auto-Restore-of-Interface-Routes.htm",
+    "performance": {
+      "chapter": 3,
+      "pages": "38–42, 54, 306",
+      "use": "Guide",
+      "relatedCommands": [
+        "show route",
+        "netstat -rnv"
+      ]
+    }
+  },
+  {
+    "id": "max-power-route-summary",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Tarihî Gaia rota özeti",
+    "description": "Kitap rota özeti için bu komutu listeler. Tam rota kanıtı için mevcut show route sorgusunu kullan; daha kısa seçenekleri bağlı Gaia sürümünün komut referansından doğrula.",
+    "referenceCommand": "show route summary",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_Advanced_Routing_AdminGuide/Content/Topics-GARG/Routing-Options-Auto-Restore-of-Interface-Routes.htm",
+    "performance": {
+      "chapter": 3,
+      "pages": "38–39, 306",
+      "use": "Historical",
+      "relatedCommands": [
+        "show route"
+      ]
+    }
+  },
+  {
+    "id": "max-power-route-default",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Varsayılan IPv4 rotasını ayır",
+    "description": "Expert çekirdek tablosunda varsayılan IPv4 rotasını özetle. ECMP, policy route ve VSX bağlamını tam tabloyla doğrula.",
+    "referenceCommand": "ip -4 route show default",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_Advanced_Routing_AdminGuide/Content/Topics-GARG/Routing-Options-Auto-Restore-of-Interface-Routes.htm",
+    "performance": {
+      "chapter": 3,
+      "pages": "39–42, 50–51, 304",
+      "use": "Manual",
+      "shell": "Expert",
+      "relatedCommands": [
+        "show route"
+      ]
+    }
+  },
+  {
+    "id": "max-power-asymmetric",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Asimetrik akış ve ICMP Redirect",
+    "description": "İstemci, gateway ve dönüş yönünde aynı akışı eşleştir. SYN iki yönde farklı yoldan geçiyorsa stateful davranışı incele. ICMP Redirect gözlemini rota tasarımının yerini tutan bir çözüm olarak görme.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_Advanced_Routing_AdminGuide/Content/Topics-GARG/Routing-Options-Auto-Restore-of-Interface-Routes.htm",
+    "performance": {
+      "chapter": 3,
+      "pages": "42–50, 54",
+      "use": "Guide",
+      "relatedCommands": [
+        "show route",
+        "netstat -s"
+      ]
+    }
+  },
+  {
+    "id": "max-power-arp-occupancy",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "ARP komşuluk tablosu doluluğu",
+    "description": "IPv4 komşuluk kayıtlarını say, çekirdek kayıtlarındaki overflow sinyali ve Gaia arayüz etkisiyle eşleştir. Eşikleri değiştirmeden önce transit VLAN ve komşu churn’ünü araştır.",
+    "referenceCommand": "arp -an | wc -l",
+    "performance": {
+      "chapter": 3,
+      "pages": "50–54, 302",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-arp-overflow",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "ARP overflow olaylarını bul",
+    "description": "Çekirdek ring buffer’ında neighbor table overflow kaydı ara. Kayıt dönmüşse olay zamanına ait kalıcı logu kontrol et.",
+    "referenceCommand": "dmesg | grep -i 'table overflow'",
+    "performance": {
+      "chapter": 3,
+      "pages": "50–54, 302",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-arp-sizing",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "ARP tablosu kapasite kararı",
+    "description": "Komşu artışı, yaşam süresi, broadcast domain tasarımı ve ilgili Gaia sürümüyle birlikte kapasiteyi değerlendir. Kitaptaki eski varsayılan değerleri sabit eşik olarak alma.",
+    "performance": {
+      "chapter": 3,
+      "pages": "51–54",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-blade-matrix",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Blade yükü ve HTTPS maliyeti",
+    "description": "Tablo 1’i göreli tarihî bir karşılaştırma olarak ele al. VPN/Mobile Access şifreleme miktarına, IPS profil ve trafiğe, AV/DLP gibi kontroller süreç yüküne duyarlıdır. Aynı trafik altında blade, TLS, CPU ve throughput ölç; sayısal kapasiteyi yerelde belirle.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CPView.htm",
+    "performance": {
+      "chapter": 4,
+      "pages": "55–58, 102, 309",
+      "use": "Guide",
+      "relatedCommands": [
+        "cpstat blades"
+      ]
+    }
+  },
+  {
+    "id": "max-power-enabled-blades",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Açık blade’leri listele",
+    "description": "Gateway’de etkin blade listesini topla. Eski R75.46 ve önceki örneklerde komut adı farklı olabilir. Mevcut cihaz sorgularıyla çapraz kontrol et.",
+    "referenceCommand": "enabled_blades",
+    "performance": {
+      "chapter": 4,
+      "pages": "55–57, 309",
+      "use": "Manual",
+      "shell": "Expert",
+      "relatedCommands": [
+        "cpstat blades"
+      ]
+    }
+  },
+  {
+    "id": "max-power-cpu-top",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "CPU yükünü kullanıcı, çekirdek ve SoftIRQ olarak ayır",
+    "description": "top içinden 1 ile çekirdekleri ayrı göster; us, sy, wa, hi, si ve idle’ı yorumla. M ile belleğe göre sırala. Bir çekirdeğe yığılmayı ortalama yüzdeyle gizleme. CPView ile blade ve CoreXL yükünü karşılaştır.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CPView.htm",
+    "performance": {
+      "chapter": 4,
+      "pages": "58–62, 75–76, 285–286, 306",
+      "use": "Guide"
+    }
+  },
+  {
+    "id": "max-power-top-batch",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Sınırlı süreli CPU örnekleme",
+    "description": "Etkileşimsiz top örneğiyle yaklaşık bir dakikalık CPU trendi al. Daha uzun toplama gerekiyorsa süreyi, dosya boyutunu ve çıkış konumunu önceden belirle.",
+    "referenceCommand": "top -b -d 5 -n 12",
+    "performance": {
+      "chapter": 4,
+      "pages": "73–77, 306",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-sar-timeline",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Geçmiş CPU ve NIC hata zaman çizelgesi",
+    "description": "sar -u ile CPU ve sar -n EDEV ile arayüz hata artışlarını aynı saat aralığında karşılaştır. Arşiv örneğinde ayın günü ve cihaz saat dilimini eşleştir. arşivin mevcut olması sistem veri toplama ayarına bağlıdır.",
+    "performance": {
+      "chapter": 4,
+      "pages": "23–24, 72–75, 112, 305",
+      "use": "Guide",
+      "relatedCommands": [
+        "sar -u",
+        "sar -n EDEV"
+      ]
+    }
+  },
+  {
+    "id": "max-power-sar-cpu-archive",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Arşivden CPU trendi",
+    "description": "Mevcut bir sysstat arşiv dosyası seç. Saat ve gün bilgisine göre sorun anındaki kullanıcı, çekirdek, bekleme ve boşta kalma yüzdelerini karşılaştır.",
+    "referenceCommand": "sar -u -f <sar_dosyasi>",
+    "performance": {
+      "chapter": 4,
+      "pages": "23–24, 73, 305",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-sar-nic-archive",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Arşivden NIC hata artışları",
+    "description": "Seçilen sysstat arşivinde arayüz hata ve drop zamanını bul. Sayaç değişimini uygulama şikâyeti ve komşu portla eşleştir.",
+    "referenceCommand": "sar -n EDEV -f <sar_dosyasi>",
+    "performance": {
+      "chapter": 4,
+      "pages": "23–24, 73, 305",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-netstat-snapshots",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Sayaç artış hızını örnekleme",
+    "description": "netstat -ni çıktısını sabit aralıkla tekrar al. RX-DRP farkını aynı aralıktaki RX-OK farkıyla ve sayaç sıfırlamalarıyla değerlendir. Kesintisiz bir terminal komutu yerine iki kontrollü örnek yeterli olabilir.",
+    "performance": {
+      "chapter": 4,
+      "pages": "72–75, 304",
+      "use": "Guide",
+      "relatedCommands": [
+        "netstat -ni"
+      ]
+    }
+  },
+  {
+    "id": "max-power-watchdog-events",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Yeniden başlayan süreçleri tespit et",
+    "description": "WatchDog çıktısında beklenmeyen restart veya kısa çalışma süresi ara. İşlem ve log zamanını eşleştir. cpd, fwd, fwm ve vpnd için doğru cihaz rolünü belirle.",
+    "performance": {
+      "chapter": 4,
+      "pages": "58–60, 309–311",
+      "use": "Guide",
+      "relatedCommands": [
+        "cpwd_admin list"
+      ]
+    }
+  },
+  {
+    "id": "max-power-daemon-debug",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Daemon debug ve log toplama",
+    "description": "WatchDog ve mevcut log kanıtından sonra cpd/fwd/fwm/vpnd için sürüme uygun TAC tanılamasını değerlendir. Zaman ve çıktı boyutu sınırıyla ilerle ve bitişte debug durumunun normale döndüğünü kontrol et.",
+    "performance": {
+      "chapter": 4,
+      "pages": "59–61, 309–311",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-fwd-log-tail",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "FWD logunun son satırları",
+    "description": "Gateway’de yerel FWD logunun son bölümünü incele. Model veya dış paylaşım öncesi ağ ve kimlik bilgilerini ayıkla.",
+    "referenceCommand": "tail \"$FWDIR/log/fwd.elg\"",
+    "performance": {
+      "chapter": 4,
+      "pages": "59–60, 311",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-strace",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Süreç syscall izleme değerlendirmesi",
+    "description": "strace her cihazda kurulu değildir. Üretimde hedef PID, süre, bellek/veri etkisi ve Check Point desteğini değerlendir. Süreç kodu, çıktı ve günlüklerde kimlik bilgisi bulunabilir.",
+    "performance": {
+      "chapter": 4,
+      "pages": "59–61, 307",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-swap-pressure",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Bellek ve sürekli swap baskısı",
+    "description": "free çıktısında reclaim edilebilir cache ile gerçek bellek baskısını ayır. Kullanılmış swap tek başına aktif thrash kanıtı değildir. Sayfalama trendini, işlem RSS’sini, kuyruk ve gecikme ile birlikte kontrol et.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CPView.htm",
+    "performance": {
+      "chapter": 4,
+      "pages": "61–65, 248, 274–276, 304",
+      "use": "Guide",
+      "relatedCommands": [
+        "free -k -t",
+        "sar -W"
+      ]
+    }
+  },
+  {
+    "id": "max-power-free-summary",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Bellek ve swap özeti",
+    "description": "RAM, cache ve swap değerlerini MiB cinsinden gösterir. Tek örnek yerine olay öncesi ve sonrası eğilimle birlikte kullan.",
+    "referenceCommand": "free -m",
+    "performance": {
+      "chapter": 4,
+      "pages": "62–64, 248, 275, 304",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-disk-pressure",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Disk doluluğu ve büyük dosya incelemesi",
+    "description": "Bölüm ve inode/büyüme eğilimini izle. Büyük dosya taramasını ilgili dosya sistemiyle sınırla. Log saklama, yedek ve ürün dosyalarını kontrol et. Üretimde silme kararı ayrı bir iş akışıdır.",
+    "performance": {
+      "chapter": 4,
+      "pages": "63–65, 302–303",
+      "use": "Guide",
+      "relatedCommands": [
+        "df -h"
+      ]
+    }
+  },
+  {
+    "id": "max-power-large-files",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Tek dosya sistemindeki büyük dosyalar",
+    "description": "Taramayı izinli ve şüpheli bir dizinle sınırla. Komut dosyaları listeler; yoğun depolamada tarama yükünü gözle.",
+    "referenceCommand": "find <dizin> -xdev -type f -size +500M -ls",
+    "performance": {
+      "chapter": 4,
+      "pages": "64–65, 303",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-os-edition",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Gaia işletim sistemi mimarisi",
+    "description": "Gaia çekirdeğinin edition alanını okur. Kitabın 32 bitten 64 bite dönüştürme önerisi tarihî kurulumlar içindir. R82.20 belge kaydı yalnızca okuma komutunu doğrular.",
+    "referenceCommand": "show version os edition",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/System-Information-Overview.htm",
+    "performance": {
+      "chapter": 4,
+      "pages": "63–65, 97, 306",
+      "use": "ReadOnly",
+      "shell": "Clish",
+      "relatedCommands": [
+        "show version all"
+      ]
+    }
+  },
+  {
+    "id": "max-power-connection-capacity",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Oturum tablosu ve kapasite baskısı",
+    "description": "Aktif bağlantı, tepe değer, bağlantı açılış hızı ve tahsis başarısızlığını aynı zaman diliminde incele. Tek bir sayıya dayanarak kapasiteyi yükseltmeden önce bellek, servis süreleri ve trafik profilini doğrula.",
+    "performance": {
+      "chapter": 4,
+      "pages": "65–69, 248, 310–311",
+      "use": "Guide",
+      "relatedCommands": [
+        "fw tab -t connections -s",
+        "fw ctl pstat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-connection-top-talkers",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Bağlantı tablosu tüketicilerini bulma",
+    "description": "Önce özet sayaçlarla tablo baskısını doğrula. Tam tabloyu üretimde dökmek yerine sürüme uygun filtreli veya izleme kaynaklı veriyle yoğun tüketicileri incele. Kitaptaki eski awk alan eşlemesi her çıktı biçiminde geçerli değildir.",
+    "performance": {
+      "chapter": 4,
+      "pages": "67–69, 311",
+      "use": "Guide",
+      "relatedCommands": [
+        "fw tab -t connections -s"
+      ]
+    }
+  },
+  {
+    "id": "max-power-hardware-sensors",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Sıcaklık, voltaj, fan ve CPU hızları",
+    "description": "Sıcaklık, fan, voltaj, PSU ve CPU hızının olayla ilişkisini kontrol et. Sensör adları donanım modeline göre değişir. BIOS enerji profili veya sanal ortam gibi etkenleri ayrıca doğrula.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Hardware-Health-Monitoring.htm",
+    "performance": {
+      "chapter": 4,
+      "pages": "69–72, 302–303",
+      "use": "Guide",
+      "relatedCommands": [
+        "show asset all",
+        "cpstat os -f sensors"
+      ]
+    }
+  },
+  {
+    "id": "max-power-cpu-speed",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "SMBIOS işlemci hız alanları",
+    "description": "Bildirilen nominal ve anlık alanları karşılaştır. SMBIOS tek başına frekans düşümü veya boost kanıtı değildir. Ölçümü platform telemetrisiyle doğrula.",
+    "referenceCommand": "dmidecode -t processor | grep -i speed",
+    "performance": {
+      "chapter": 4,
+      "pages": "70–72, 303",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-virtual-links",
+    "category": "Performans ölçümü",
+    "version": "Max Power · 2015",
+    "title": "SmartView Monitor Virtual Links ve eşikler",
+    "description": "Kitabın Virtual Links yöntemi uzun süreli gecikme/kayıp gözlemi ve threshold uyarıları içindir. Sürüme göre mevcut izleme özelliğini kontrol et. Test trafiğini üretimde temsil gücü olan, izinli uçlarla planla.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CPView.htm",
+    "performance": {
+      "chapter": 4,
+      "pages": "77–84, 102",
+      "use": "Historical"
+    }
+  },
+  {
+    "id": "max-power-policy-hit-efficiency",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "Kural sırası, gölgeleme ve izleme yükü",
+    "description": "Kural hit’lerini ve log hacmini ölç, benzer kuralların kapsamına bak. Sıra değişikliği öncesi eşleşme semantiğini, cleanup davranışını ve denetim ihtiyacını test et. Normal broadcast ile beklenmeyen trafik arasında ayrım yap.",
+    "performance": {
+      "chapter": 4,
+      "pages": "84–87, 102",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-tcp-expiry",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "Süre aşımında TCP RST değerlendirmesi",
+    "description": "Uygulama idle süresi, keepalive, firewall state süresi ve yolda görülen RST’yi karşılaştır. RST davranışı veya zaman aşımı değerini değiştirmeden etkilenen servis ve sürüm desteğini doğrula.",
+    "performance": {
+      "chapter": 4,
+      "pages": "87–90, 102, 310",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-tcp-state-logs",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "TCP state ve timeout loglarının ayrıştırılması",
+    "description": "Out-of-state olayında iki yönlü yakalama, tablo zaman aşımı ve log saatlerini ilişkilendir. Ayrıntılı log gereksinimini, kapasite ve saklama etkisini ölçerek ele al.",
+    "performance": {
+      "chapter": 4,
+      "pages": "89–91, 102, 310",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-cluster-sync",
+    "category": "ClusterXL",
+    "version": "Max Power · 2015",
+    "title": "ClusterXL senkronizasyon hattı sağlığı",
+    "description": "İki üyede sync arayüzü, sayaç artışı, kayıp, kuyruk ve PNOTE durumunu aynı anda karşılaştır. Ortak VLAN’daki cluster kimliği veya multicast/broadcast uyumsuzluğunu araştır.",
+    "performance": {
+      "chapter": 4,
+      "pages": "91–93, 97–99, 103, 309–310",
+      "use": "Guide",
+      "relatedCommands": [
+        "cphaprob -a if",
+        "fw ctl pstat",
+        "cphaprob syncstat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-cluster-selective-sync",
+    "category": "ClusterXL",
+    "version": "Max Power · 2015",
+    "title": "Servis seçici senkronizasyonu",
+    "description": "Senkronizasyon masrafını servis bağlantı açılış hızıyla ölç. Selective sync veya gecikmeli sync değerlendirilecekse failover sırasında kesilebilecek akışları ve yönetim gereksinimlerini önceden doğrula.",
+    "performance": {
+      "chapter": 4,
+      "pages": "92–98",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-cluster-ha-load",
+    "category": "ClusterXL",
+    "version": "Max Power · 2015",
+    "title": "HA ve Load Sharing tasarım kararı",
+    "description": "Normal yük, tek üye ile çalışma, failover, senkronizasyon bant genişliği ve dönüş yolu davranışını ölç. Kitaptaki HA tercihi tarihî bir tasarım görüşüdür; model, sürüm ve topolojiye göre değerlendir.",
+    "performance": {
+      "chapter": 4,
+      "pages": "96–103",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "show cluster state"
+      ]
+    }
+  },
+  {
+    "id": "max-power-cluster-ccp",
+    "category": "ClusterXL",
+    "version": "Max Power · 2015",
+    "title": "Tarihî CCP taşıma ve Magic MAC vakası",
+    "description": "Birden çok cluster aynı VLAN’ı paylaşıyorsa paket yakalamada kimlik ve MAC çakışması, switch MAC hareketi ve sync davranışını doğrula. Eski CCP broadcast örneğinin güncel sürüme taşınabilirliği doğrulanmalıdır.",
+    "performance": {
+      "chapter": 4,
+      "pages": "97–99, 103, 309",
+      "use": "Historical",
+      "relatedCommands": [
+        "cphaprob -a if"
+      ]
+    }
+  },
+  {
+    "id": "max-power-fw-build",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "Gateway Firewall bileşeni sürümü",
+    "description": "Firewall bileşeninin sürüm ve build bilgisini Expert’te okur. Üyeler arası sürüm/Jumbo Hotfix karşılaştırmasında Gaia show version all ile birlikte kullan.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_RN/Content/Topics-RN/Build-Numbers.htm",
+    "performance": {
+      "chapter": 4,
+      "pages": "97, 311",
+      "use": "Guide",
+      "relatedCommands": [
+        "show version all",
+        "fw ver"
+      ]
+    }
+  },
+  {
+    "id": "max-power-corexl-model",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "CoreXL, SND ve firewall worker ayrımı",
+    "description": "Ağ interrupt/SND kapasitesi ile CoreXL firewall instance yükünü ayrı izle. CoreXL ve SecureXL durum kombinasyonlarını tarihî senaryolar olarak oku. Doğru VS veya Security Group bağlamını seç.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Allocation-of-Processing-CPU-Cores.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "105–112, 157",
+      "use": "Guide",
+      "relatedCommands": [
+        "fwaccel stat",
+        "fw ctl multik stat",
+        "cat /proc/interrupts"
+      ]
+    }
+  },
+  {
+    "id": "max-power-core-count",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "CPU topolojisi ve lisans kapsamı",
+    "description": "Fiziksel ve mantıksal çekirdekleri, worker dağılımını, lisans ve platform sınırlarını ayır. Eski core lisans sorgusunu güncel cihaz için varsayma. CPU kullanımını çekirdek bazında kaydet.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Allocation-of-Processing-CPU-Cores.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "108–109, 139–141, 267, 302",
+      "use": "Guide",
+      "relatedCommands": [
+        "cpstat os -f cpu",
+        "cat /proc/cpuinfo",
+        "fw ctl multik stat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-core-auto-recalc",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "Tarihî otomatik affinity zamanlaması",
+    "description": "Eski sürümlerde cpd_sched_config çıktısındaki Sim_Affinity görevi otomatik dengelemenin dönemini gösterebiliyordu. Modern R82.20 CoreXL ayarını üretici kılavuzundan kontrol et.",
+    "referenceCommand": "cpd_sched_config print | grep -A 5 'Sim_Affinity'",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Allocation-of-Processing-CPU-Cores.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "108–110, 309",
+      "use": "Historical"
+    }
+  },
+  {
+    "id": "max-power-offload-tso",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "TSO ve NIC offload envanteri",
+    "description": "Sürücünün TSO ve diğer offload özelliklerini kayıt altına al. Paket yakalamada görülen büyük segmentleri fiziksel tel boyutuyla karıştırma. Farklı arayüzlerin özelliklerini tek tek karşılaştır.",
+    "performance": {
+      "chapter": 5,
+      "pages": "107–109, 304",
+      "use": "Guide",
+      "relatedCommands": [
+        "ethtool -k VALUE"
+      ]
+    }
+  },
+  {
+    "id": "max-power-drop-percent",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "Aralık bazlı RX drop oranı",
+    "description": "Aynı arayüzde fark RX-DRP ile fark RX-OK’u ölç. Kitap RX-DRP/RX-OK oranını kullanır. Çok düşük paket sayısında oranı tek başına yorumlama. Kitaptaki %0,1 tarihî hedefini yerel SLO ve trafik profilinden bağımsız kabul etme.",
+    "performance": {
+      "chapter": 5,
+      "pages": "112–120, 157, 304",
+      "use": "Guide",
+      "relatedCommands": [
+        "netstat -ni"
+      ]
+    }
+  },
+  {
+    "id": "max-power-ring-bloat",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "RX ring boyutu ve kuyruk gecikmesi",
+    "description": "Önce NIC missed/no-buffer, softirq, RX-DRP ve arayüz trafiği korelasyonunu doğrula. Halka ayarı throughput’u artırırken kuyruk gecikmesini büyütebilir. Mevcut ve maksimum değerleri kaydet, desteklenen artışı tek adım ölç ve geri dönüş tanımla.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Physical-Interfaces.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "114–120, 127–132, 157, 303–305",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "ethtool -g eth0",
+        "ethtool -S VALUE"
+      ]
+    }
+  },
+  {
+    "id": "max-power-all-rings",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "RX/TX ring değerlerini karşılaştır",
+    "description": "İlgili fiziksel arayüzlerde sürücünün izin verdiği maksimum ve uygulanan RX/TX ring boyutunu ayrı kaydet. Sürücüye göre görünmeyen alanları ve sıfır değerleri doğrula.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Physical-Interfaces.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "108–109, 114–119, 267, 304",
+      "use": "Guide",
+      "relatedCommands": [
+        "ethtool -g eth0"
+      ]
+    }
+  },
+  {
+    "id": "max-power-irq-detail",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "Interrupt ve SoftIRQ dengesizliği",
+    "description": "Arayüz IRQ artışlarını çekirdek bazında karşılaştır. /proc/interrupts donanım interrupt’larının dağılımını, /proc/softirqs yazılım interrupt’larını gösterir. IRQ artışı ile çekirdek si yüzdesini aynı aralıkta incele.",
+    "performance": {
+      "chapter": 5,
+      "pages": "120–123, 312",
+      "use": "Guide",
+      "relatedCommands": [
+        "cat /proc/interrupts"
+      ]
+    }
+  },
+  {
+    "id": "max-power-softirq",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "Çekirdek başına SoftIRQ sayaçları",
+    "description": "NET_RX ve NET_TX alanlarının artışını çekirdek bazında karşılaştır. IRQ dağılımı ve Multi-Queue bilgisiyle birlikte yorumla. Bu sorgu kitaptaki IRQ incelemesini Linux SoftIRQ sayacıyla tamamlar.",
+    "referenceCommand": "cat /proc/softirqs",
+    "performance": {
+      "chapter": 5,
+      "pages": "120–123",
+      "use": "Manual",
+      "shell": "Expert",
+      "relatedCommands": [
+        "cat /proc/interrupts"
+      ]
+    }
+  },
+  {
+    "id": "max-power-cache-numa",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "CPU cache, NUMA ve sibling topolojisi",
+    "description": "Kitaptaki bitişik çekirdek varsayımı donanım sırasına bağlıdır. Fiziksel çekirdek, SMT kardeşi, NUMA ve NIC yakınlığını donanım envanterinden doğrula. Elle affinity öncesinde mevcut dinamik dengeyi ölç.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Allocation-of-Processing-CPU-Cores.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "123–127, 277–278, 302",
+      "use": "Guide",
+      "relatedCommands": [
+        "cat /proc/cpuinfo"
+      ]
+    }
+  },
+  {
+    "id": "max-power-cpu-cache",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "SMBIOS cache envanteri",
+    "description": "Önbellek seviyelerini ve bildirilen kapasiteleri gösterir. BIOS, VM ve donanım sınırlamalarında sonuçlar eksik olabilir. CoreXL planında CPU topolojisini ayrıca doğrula.",
+    "referenceCommand": "dmidecode -t cache",
+    "performance": {
+      "chapter": 5,
+      "pages": "123–124, 302",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-sizing-table",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "2015 CoreXL çekirdek tablosunun sınırı",
+    "description": "Kitabın tarihî başlangıç örneklerinde SND/IRQ ve worker dağılımı toplam 4 çekirdekte 2/2, 6’da 3/3, 8’de 3/5, 12’de 4/8, 16’da 4/12, 20’de 4/16, 24’te 8/16’dır. Daha fazla 10 GbE portu ve yeterli worker boşluğu olduğunda kitap SND payını ayrıca artırmayı değerlendirir. 2 çekirdekte roller aynı çekirdekleri paylaşabilir. Güncel modelde bu oranlar yerine ölçülen yükü, IPv4/IPv6 dağılımını ve Dynamic Balancing desteğini esas al.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Default-Configuration.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "124–136, 157",
+      "use": "Historical",
+      "relatedCommands": [
+        "fw ctl multik stat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-core-2",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "Az çekirdekli cihazda kaynak kararı",
+    "description": "İki fiziksel çekirdekte SND ve worker rekabetini karşılaştır. Port, throughput ve gecikme ölçümü olmadan eski CoreXL durum kombinasyonlarını benimseme. Kapasite artırımı ile yazılım ayarı ayrı seçeneklerdir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Default-Configuration.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "126–129",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-worker-adjustment",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "Worker sayısı değişikliği değerlendirmesi",
+    "description": "Ayrılan SND ve worker çekirdeklerini, lisans sınırını, işlem dağılımını ve reboot etkisini tespit et. Cluster üyelerinde tutarlılık ve geri dönüşü planla. Dinamik denge destekleniyorsa önce durumunu ölç.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Dynamic-Balancing.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "127–141, 157, 312",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "fw ctl multik stat",
+        "fw ctl affinity -l -a -v"
+      ]
+    }
+  },
+  {
+    "id": "max-power-core-affinity-list",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "Firewall worker ve SND affinity envanteri",
+    "description": "IRQ/SND, worker, arayüz ve süreç bağlılığını bir arada çıkar. Affinity’nin otomatik, elle veya dinamik yönetildiğini belirle. Üyeler ve VS’ler arasında ayrı kayıt tut.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Allocation-of-Processing-CPU-Cores.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "108–111, 285–290, 312, 317",
+      "use": "Guide",
+      "relatedCommands": [
+        "fw ctl affinity -l -a -v",
+        "sim affinity -l"
+      ]
+    }
+  },
+  {
+    "id": "max-power-core-lic-old",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "Tarihî CoreXL lisans sayısı sorgusu",
+    "description": "Komut kitapta eski CoreXL lisansında kullanılabilir çekirdekleri kontrol etmek için yer alır. Güncel lisans ve model sınırlarını üretici kaynağıyla karşılaştır.",
+    "referenceCommand": "fw -d ctl affinity -corelicnum",
+    "performance": {
+      "chapter": 5,
+      "pages": "139–141, 312",
+      "use": "Historical"
+    }
+  },
+  {
+    "id": "max-power-sizing",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "Kapasite profili ve donanım değişimi",
+    "description": "Kitap eski cpsizeme aracını örnek verir. Kapasite planında üreticinin güncel sizing süreciyle paket boyutu, throughput, CPS, aktif bağlantı, VPN ve blade profilini birlikte kaydet.",
+    "referenceCommand": "cpsizeme",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/Introduction-to-Performance-Tuning.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "129–133, 284, 309",
+      "use": "Historical"
+    }
+  },
+  {
+    "id": "max-power-vpn-main-thread",
+    "category": "VPN",
+    "version": "Max Power · 2015",
+    "title": "VPN yükü ve çekirdek dağılımı",
+    "description": "Şifreleme CPU’su, eşzamanlı tünel ve SA’lar, donanım hızlandırma durumu ile worker yükünü korele et. Kitaptaki tek worker ve eski MultiCore SSL ayarları mimariye ve sürüme bağımlıdır. Modern donanım offload durumunu ayrı doğrula.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/SecureXL-Hardware-Acceleration.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "141–149, 157",
+      "use": "Guide",
+      "relatedCommands": [
+        "fw ctl multik stat",
+        "fwaccel stat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-vpn-aes",
+    "category": "VPN",
+    "version": "Max Power · 2015",
+    "title": "AES donanım desteği ve şifreleme seçimi",
+    "description": "Cihazın AES donanım desteğini ve aktif VPN hızlandırmasını ayır. Kripto seçimini güvenlik standardı, eş uyumu ve ölçümle değerlendir. Eski 3DES kıyasını güncel şifreleme tercihi olarak uygulama.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/SecureXL-Hardware-Acceleration.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "142–145, 302",
+      "use": "Guide",
+      "relatedCommands": [
+        "fwaccel stat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-aes-boot",
+    "category": "VPN",
+    "version": "Max Power · 2015",
+    "title": "AES ile ilgili açılış mesajları",
+    "description": "dmesg içinden AES ile ilgili çekirdek mesajlarını ayıkla. Mesaj bulunmaması destek olmadığı anlamına gelmez; firmware, CPU bayrağı ve güncel VPN acceleration durumunu birlikte kontrol et.",
+    "referenceCommand": "dmesg | grep -i AES",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/SecureXL-Hardware-Acceleration.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "143–144, 302",
+      "use": "Manual",
+      "shell": "Expert",
+      "relatedCommands": [
+        "fwaccel stat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-vpn-pmtud",
+    "category": "VPN",
+    "version": "Max Power · 2015",
+    "title": "IPsec MTU, MSS ve Path MTU Discovery",
+    "description": "Tünel ek başlıklarının kullanılabilir MTU’ya etkisini ölç. DF/ICMP geri dönüşünü iki yönde doğrula. IPv4 Fragmentation Needed ile IPv6 Packet Too Big davranışını ayır. MSS kararını ölçümle ver.",
+    "performance": {
+      "chapter": 5,
+      "pages": "145–149",
+      "use": "Guide"
+    }
+  },
+  {
+    "id": "max-power-vpn-liveness",
+    "category": "VPN",
+    "version": "Max Power · 2015",
+    "title": "VPN tünel erişilebilirliği ve bildirim",
+    "description": "Tünel başarısızlık zamanı ile rota, PMTUD ve eş durumu ölçümlerini karşılaştır. Kitaptaki e-posta bildirimi örneğini mevcut alarm altyapısıyla eşleştir.",
+    "performance": {
+      "chapter": 5,
+      "pages": "146–148",
+      "use": "Guide"
+    }
+  },
+  {
+    "id": "max-power-worker-skew",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "Worker dengesizliği ve ağır akış",
+    "description": "CoreXL instance başına mevcut ve tepe bağlantıları, CPU ve ağır akış verisiyle karşılaştır. Bir instance’ın doygunluğunu toplam CPU boşluğu maskeleyebilir. R82.20’de uygulanabilir donanımda HyperFlow verisini de incele.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/HyperFlow.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "149–151, 312",
+      "use": "Guide",
+      "relatedCommands": [
+        "fw ctl multik stat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-vlan-unknown",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Beklenmeyen VLAN ve EtherType nedeniyle RX drop",
+    "description": "Fiziksel link temiz ve RX-DRP artıyorsa trunk/native VLAN, yanlış tag, desteklenmeyen EtherType ve çift etiketlemeyi incele. Switch ve Gaia tarafında kısa yakalamaları karşılaştır.",
+    "performance": {
+      "chapter": 5,
+      "pages": "151–157",
+      "use": "Guide",
+      "relatedCommands": [
+        "netstat -ni"
+      ]
+    }
+  },
+  {
+    "id": "max-power-capture-vlan",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Etiketli 802.1Q trafiği gözlemi",
+    "description": "Yetkili fiziksel arayüzde sınırlı yakalamayla tagged frame görünüyor mu doğrula. Offload ve yakalama noktasının etiket görünümünü değiştirebildiğini hesaba kat.",
+    "referenceCommand": "tcpdump -c 100 -eni <arayuz> vlan",
+    "performance": {
+      "chapter": 5,
+      "pages": "154–156, 308",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-capture-native",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Etiketsiz native trafik gözlemi",
+    "description": "Native VLAN beklentisini ve etiketsiz trafiği short capture ile karşılaştır. Fiziksel ve mantıksal arayüz ayrımını doğrula.",
+    "referenceCommand": "tcpdump -c 100 -eni <arayuz> 'not vlan'",
+    "performance": {
+      "chapter": 5,
+      "pages": "154–156, 308",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-capture-unexpected-vlan",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Yetkisiz veya beklenmeyen VLAN’ları ayır",
+    "description": "Kısa etiketli yakalamayı PCAP inceleyicide görüntüle. Beklenen VLAN kimliklerinin envanterini kullanarak sapmaları ayır. Kitaptaki BPF byte offset örneği Ethernet ve tag yerleşimi varsayar, QinQ ya da offload’da aynı sonucu vermeyebilir.",
+    "performance": {
+      "chapter": 5,
+      "pages": "154–156, 308",
+      "use": "Guide"
+    }
+  },
+  {
+    "id": "max-power-dynamic-balancing",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "R82.20 CoreXL Dynamic Balancing durumu",
+    "description": "Güncel üretici belgesindeki durum sorgusu, eski sabit tahsis önerilerini uygulamadan önce cihazın dinamik denge durumunu ayırt etmek için kullanılır. Platform ve VSX sınırlamalarını kontrol et.",
+    "referenceCommand": "show dynamic-balancing state",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Dynamic-Balancing.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "124–141, 157",
+      "use": "ReadOnly",
+      "shell": "Clish",
+      "relatedCommands": [
+        "fw ctl multik stat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-path-mix",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "Accelerated, Medium ve Firewall Path oranları",
+    "description": "Paket yolu dağılımını iki anda ölç. PPS, CPU, throughput ve blade özellikleriyle birlikte yorumla. Kitaptaki hedef oranı donanım, sürüm ve trafik karışımından bağımsız bir eşik olarak kullanma.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stats.htm",
+    "performance": {
+      "chapter": 6,
+      "pages": "159–174, 215–227, 313",
+      "use": "Guide",
+      "relatedCommands": [
+        "fwaccel stat",
+        "fwaccel stats -s"
+      ]
+    }
+  },
+  {
+    "id": "max-power-path-violations",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "SecureXL F2F geçiş sayaçları",
+    "description": "R82.20’de SecureXL violations sayaçlarını gösterir. İki örneğin farkını al. Fragment, özellik veya yol nedenlerini olay saatiyle eşleştir ve tek sayaçtan kural atlama sonucu çıkarma.",
+    "referenceCommand": "fwaccel stats -p",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stats.htm",
+    "performance": {
+      "chapter": 6,
+      "pages": "215–225, 313",
+      "use": "ReadOnly",
+      "shell": "Expert",
+      "relatedCommands": [
+        "fwaccel stats -s"
+      ]
+    }
+  },
+  {
+    "id": "max-power-sxl-change",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "SecureXL istisnası veya durum değişikliği",
+    "description": "Kitap arayüz ve VPN’e özel eski hızlandırma istisnalarını tartışır. Güncel üretici kılavuzunu ve Check Point desteğini esas al. Trafik yolu, kapasite ve yeni bağlantı etkisi ölçülmeden üretimde değişiklik yapma.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-off.htm",
+    "performance": {
+      "chapter": 6,
+      "pages": "159–164, 226, 315",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "fwaccel stat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-ips-scope",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "IPS profili ve koruma kapsamı değerlendirmesi",
+    "description": "Profil kapsamını topoloji, uygulama trafiği, koruma değeri ve ölçülen CPU yüküne göre incele. Eski performans sıralaması her sürümde aynı değildir. Koruma istisnası için risk sahibi, kapsam, süre, izleme ve geri dönüş bilgisi gerekir.",
+    "performance": {
+      "chapter": 6,
+      "pages": "174–182, 193–208, 226",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "cpstat ips -f statistics"
+      ]
+    }
+  },
+  {
+    "id": "max-power-ips-engine",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "IPS motor ayarları ve iş yükü",
+    "description": "Ağ taşıma özellikleri, koruma kapsamı ve log hacminin taşıdığı iş yükünü kontrollü testte ölç. Üreticiye danışmadan motor ayarı veya güvenlik kapsamı değiştirilmesi uygun bir başlangıç tanılaması değildir.",
+    "performance": {
+      "chapter": 6,
+      "pages": "195–208",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-ips-profiling",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "Tarihî IPS CPU profilleme",
+    "description": "Kitaptaki get_ips_statistics işlemi ölçüm penceresi ve rapor dosyası oluşturur. Sürümü ve TAC yönlendirmesini doğrula. Tüketim ve kaydın saklama etkisini kontrol ederek ölçülen korumaları iş yüküyle ilişkilendir.",
+    "referenceCommand": "$FWDIR/scripts/get_ips_statistics",
+    "performance": {
+      "chapter": 6,
+      "pages": "208–211, 314",
+      "use": "Historical",
+      "relatedCommands": [
+        "cpstat ips -f statistics"
+      ]
+    }
+  },
+  {
+    "id": "max-power-ips-by-class",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "IPS incelemesinde trafik güven sınırları",
+    "description": "İnternet, DMZ, backend ve iç segment akışlarını ayrı sınıflandır. Performans sorununun görüldüğü dar akışı önce ölç. Güven bölgesine dayanarak kör bir istisna türetme; koruma kapsamını ve uygulama sahipliğini doğrula.",
+    "performance": {
+      "chapter": 6,
+      "pages": "195–205",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-apcl-topology",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "Application Control ve URL Filtering topolojisi",
+    "description": "Internet nesnesi, topoloji ve kural kapsamı eşleşmelerini incele. Kuralın gereksiz trafiği sınıflandırıp sınıflandırmadığını hit ve CPU kanıtıyla doğrula. Sürüm ve policy layer semantiğini dikkate al.",
+    "performance": {
+      "chapter": 6,
+      "pages": "182–190, 226",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-apcl-services",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "Application Control kaynak, servis ve cleanup kapsamı",
+    "description": "Kaynak grupları, servis kapsamı ve cleanup davranışını gerçek rule hit’leriyle karşılaştır. Daraltma veya sıralama değişikliğini iş uygulamalarının eşleşme ve log gereksinimleriyle birlikte test et.",
+    "performance": {
+      "chapter": 6,
+      "pages": "185–193, 226",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-threat-prevention",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "Threat Prevention iş yükünün ölçümü",
+    "description": "Anti-Bot, Anti-Virus ve Threat Emulation yükünün hangi trafik yönünde ve hangi profil altında oluştuğunu ölç. Yük azaltma kararında kapsama, algılama ve olay görünürlüğünün korunmasını doğrula.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CPView.htm",
+    "performance": {
+      "chapter": 6,
+      "pages": "192–195, 205–208",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "cpstat antimalware -f update_status"
+      ]
+    }
+  },
+  {
+    "id": "max-power-url-category",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "URL kategorizasyonu gecikmesi",
+    "description": "Sınıflandırma gecikmesi, kategori önbelleği ve bekletme davranışı ile kullanıcının ilk istek süresini ilişkilendir. Başarısız sınıflandırma sırasında uygulanacak politika davranışıyla birlikte değerlendir.",
+    "performance": {
+      "chapter": 6,
+      "pages": "211–213",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-url-logging",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "URL ve uygulama log hacmi",
+    "description": "Toplam veri, kayıt oturumu sayısı ve log sunucusu yükünü ölç. Denetim, olay analizi ve log saklama gereksinimini dikkate alarak kuralın Track ayarlarını değerlendir.",
+    "performance": {
+      "chapter": 6,
+      "pages": "213–215, 226",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "cpstat fw -f log_connection"
+      ]
+    }
+  },
+  {
+    "id": "max-power-fragmentation",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "IP fragmentation ve SecureXL etkisi",
+    "description": "Parça sayaçlarını, firewall yoluna yönlenen paketleri, MTU ve PMTUD ile ilişkilendir. IPv4 ve IPv6 fragmentasyon davranışlarını ayrı değerlendirmeden sonuç çıkarma.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stats.htm",
+    "performance": {
+      "chapter": 6,
+      "pages": "215–220, 308, 310, 313",
+      "use": "Guide",
+      "relatedCommands": [
+        "fw ctl pstat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-capture-fragments",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "IPv4 fragment gözlemi",
+    "description": "İzinli arayüzde sınırlı IPv4 yakalaması al. BPF, More Fragments veya sıfırdan farklı offset değerini arar. IPv6 için ayrı gözlem kullan.",
+    "referenceCommand": "tcpdump -c 100 -ni <arayuz> 'ip[6:2] & 0x3fff != 0'",
+    "performance": {
+      "chapter": 6,
+      "pages": "216–219, 308",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-https-path",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "HTTPS Inspection yol ve kapasite değerlendirmesi",
+    "description": "TLS handshake, inspection kapsamı ve sertifika doğrulama gecikmesini yol dağılımıyla karşılaştır. Kitaptaki Firewall Path genellemesi sürüm, yazılım ve donanım özellikleriyle yeniden ölçülmelidir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stats.htm",
+    "performance": {
+      "chapter": 6,
+      "pages": "219–222, 226",
+      "use": "Guide",
+      "relatedCommands": [
+        "fwaccel stats -s"
+      ]
+    }
+  },
+  {
+    "id": "max-power-sxl-connections",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "Bağlantı için işleme yolu tanılaması",
+    "description": "Önce toplam yol sayaçlarını ve kontrollü bir akışın zamanını kaydet. Büyük bağlantı tablosu dökümü veya debug yerine üreticinin sürüme uygun, dar kapsamlı incelemesini kullan. Gerekli TAC kaydından sonra etkin debug kalmadığını doğrula.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stats.htm",
+    "performance": {
+      "chapter": 6,
+      "pages": "221–225, 313–314",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-sim-dbg",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "Tarihî SIM debug akışı",
+    "description": "Kitap belirli akış için filtre, debug durumu, sınırlı ölçüm ve temizleme aşamalarını anlatır. Eski komutları otomatikleştirmek yerine güncel sürüm ve TAC prosedürüyle cihaz üzerindeki etkisini değerlendir.",
+    "performance": {
+      "chapter": 6,
+      "pages": "222–225, 314",
+      "use": "Historical"
+    }
+  },
+  {
+    "id": "max-power-session-rate",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "Yeni bağlantı hızı ve Accept Template oranı",
+    "description": "Oturum kurulum hızını throughput’tan ayrı ölç. Connection ve template sayaçlarının farkını aynı zaman aralığında hesapla. Cache/Rule Base arama davranışını mevcut trafik ve şablon kullanımı ile yorumla.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stat.htm",
+    "performance": {
+      "chapter": 7,
+      "pages": "229–238, 263, 313",
+      "use": "Guide",
+      "relatedCommands": [
+        "fwaccel stat",
+        "fwaccel stats -s"
+      ]
+    }
+  },
+  {
+    "id": "max-power-templates-count",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "SecureXL bağlantı şablonu sayısı",
+    "description": "Toplam template sayısını gösterir. Hit oranı veya yeni bağlantı hızını tek başına ifade etmez. fwaccel stats ve mevcut trafik hacmiyle birlikte örnekle.",
+    "referenceCommand": "fwaccel templates -s",
+    "source": "https://sc1.checkpoint.com/documents/R82.10/WebAdminGuides/EN/CP_R82.10_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-templates.htm",
+    "performance": {
+      "chapter": 7,
+      "pages": "234–245, 263, 314",
+      "use": "ReadOnly",
+      "shell": "Expert",
+      "relatedCommands": [
+        "fwaccel stats -s"
+      ]
+    }
+  },
+  {
+    "id": "max-power-accept-rulebase",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "Accept Template uyumu ve kural davranışı",
+    "description": "Şablonlaşmanın durduğu yeri ve ilgili servis/nesne özelliklerini incele. Uygulama, kimlik, dinamik nesne ve log semantiğini koruyacak ölçümlü kural denemesini planla. Tarihî kural örneklerini güncel politika olarak kullanma.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stat.htm",
+    "performance": {
+      "chapter": 7,
+      "pages": "238–245, 263",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "fwaccel stat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-nat-cache",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "NAT cache tablosu özeti",
+    "description": "NAT cache sayacı ve yüksek su işaretini mevcut bağlantı, bellek ve template durumu ile değerlendir. Kernel tablo adı ve erişilebilirliği sürüme bağlıdır.",
+    "referenceCommand": "fw tab -t fwx_cache -s",
+    "performance": {
+      "chapter": 7,
+      "pages": "245–249, 263, 313",
+      "use": "Manual",
+      "shell": "Expert",
+      "relatedCommands": [
+        "fw tab -t fwx_alloc -t fwx_cache -s"
+      ]
+    }
+  },
+  {
+    "id": "max-power-nat-templates",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "NAT Template ve NAT cache etkisini ayır",
+    "description": "NAT çeviri cache’i, SecureXL NAT Template ve genel oturum açılışı farklı sinyallerdir. NAT türü, topoloji ve Medium/Firewall Path yüküyle birlikte ölç.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stat.htm",
+    "performance": {
+      "chapter": 7,
+      "pages": "245–249, 263",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "fwaccel stat",
+        "fw tab -t fwx_alloc -t fwx_cache -s"
+      ]
+    }
+  },
+  {
+    "id": "max-power-drop-templates",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "Drop Templates ve drop sayaçları",
+    "description": "Template durumu, engellenen trafik hacmi ve beklenen deny loglarını karşılaştır. Yanlış pozitif olmadan ve engelleme politikasını değiştirmeden önce güncel üretici tanılamasını kullan.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stat.htm",
+    "performance": {
+      "chapter": 7,
+      "pages": "249–254, 263, 314",
+      "use": "Guide",
+      "relatedCommands": [
+        "fwaccel stat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-dropcfg-old",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "Tarihî SIM drop template görünümü",
+    "description": "Kitaptaki komut SecureXL drop yapılandırmasını eski sürümlerde gösterir. Modern şablon görünümü ve desteklenen seçenekler için üretici CLI referansına başvur.",
+    "referenceCommand": "sim dropcfg -l",
+    "source": "https://sc1.checkpoint.com/documents/R82.10/WebAdminGuides/EN/CP_R82.10_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-templates.htm",
+    "performance": {
+      "chapter": 7,
+      "pages": "249–254, 314",
+      "use": "Historical"
+    }
+  },
+  {
+    "id": "max-power-aggressive-aging",
+    "category": "DoS dayanıklılığı",
+    "version": "Max Power · 2015",
+    "title": "Yoğun yük altında Aggressive Aging",
+    "description": "Bağlantı tablosu baskısı ile kaynak tüketimi ve meşru idle bağlantıların davranışını eşleştir. Aggressive Aging politikası değerlendirilecekse gerçek kullanıcı oturumlarının kesilme etkisini ölç.",
+    "performance": {
+      "chapter": 7,
+      "pages": "254–257, 263",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "fw tab -t connections -s"
+      ]
+    }
+  },
+  {
+    "id": "max-power-durability-qos",
+    "category": "DoS dayanıklılığı",
+    "version": "Max Power · 2015",
+    "title": "Enhanced Durability ve Heavy Load QoS geçmişi",
+    "description": "Eski QoS ve template quota mekanizmalarını tarihî referans olarak tut. Mevcut bir gateway’de kaynak baskısını CPU, bağlantı süresi ve desteklenen DoS metrikleriyle değerlendir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/SecureXL-Rate-Limiting-for-DoS-Mitigation.htm",
+    "performance": {
+      "chapter": 7,
+      "pages": "257–258, 315",
+      "use": "Historical"
+    }
+  },
+  {
+    "id": "max-power-penalty-box",
+    "category": "DoS dayanıklılığı",
+    "version": "Max Power · 2015",
+    "title": "Penalty Box işleyişini doğrulama",
+    "description": "Yük altında yanlış pozitif, kaynak kapsamı ve log etkisini incele. R82.20’de durumu güncel SecureXL DoS yapılandırma görünümünden oku. Kitaptaki SIM arayüzü güncel yapılandırma rehberi değildir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-dos-config.htm",
+    "performance": {
+      "chapter": 7,
+      "pages": "257–258, 263, 315",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-dos-status-old",
+    "category": "DoS dayanıklılığı",
+    "version": "Max Power · 2015",
+    "title": "Tarihî DoS ve Network Quota görünümü",
+    "description": "Kitaptaki proc düğümü ve fw samp listeleme örnekleri dönemine özgüdür. Mevcut sürümde rate-limiting yapılandırmasını ve sayaçları üretici API/CLI referansından doğrula.",
+    "referenceCommand": "cat /proc/ppk/dos",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/SecureXL-Rate-Limiting-for-DoS-Mitigation.htm",
+    "performance": {
+      "chapter": 7,
+      "pages": "258–262, 312–315",
+      "use": "Historical"
+    }
+  },
+  {
+    "id": "max-power-dos-rules-old",
+    "category": "DoS dayanıklılığı",
+    "version": "Max Power · 2015",
+    "title": "Tarihî Network Quota kural listeleme",
+    "description": "Eski SAMP kural görünümü ve monitor-only kavramı, güncel SecureXL DoS durumunu yorumlamak için tarihî bağlam sağlar. Mevcut politikanın kapsamını ve doğrulama komutunu sürüme göre seç.",
+    "referenceCommand": "fw samp get",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/SecureXL-Rate-Limiting-for-DoS-Mitigation.htm",
+    "performance": {
+      "chapter": 7,
+      "pages": "258–262, 313",
+      "use": "Historical"
+    }
+  },
+  {
+    "id": "max-power-dos-config",
+    "category": "DoS dayanıklılığı",
+    "version": "Max Power · 2015",
+    "title": "R82.20 SecureXL DoS yapılandırma durumu",
+    "description": "Rate limit etkinliği, iç arayüz kapsamı, monitor-only ve log ayarları hakkında salt okuma özeti sağlar. Kural listesi ve anlık drop sayaçları ayrı kanıttır.",
+    "referenceCommand": "fwaccel dos config get",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-dos-config.htm",
+    "performance": {
+      "chapter": 7,
+      "pages": "254–263, 313–315",
+      "use": "ReadOnly",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-dos-impact",
+    "category": "DoS dayanıklılığı",
+    "version": "Max Power · 2015",
+    "title": "DoS oran sınırlaması ve üretim etkisi",
+    "description": "Kapasite, bağlantı açılışı, kaynak çeşitliliği ve normal yoğun saatleri ölç. Meşru trafiği koruyan onaylı limit, izleme, ihlal kaydı ve geri dönüş ölçütleri tanımla. Test trafiğini kendi ortamınla sınırla.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/SecureXL-Rate-Limiting-for-DoS-Mitigation.htm",
+    "performance": {
+      "chapter": 7,
+      "pages": "258–263",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-mq-overview",
+    "category": "Multi-Queue ve SMT",
+    "version": "Max Power · 2015",
+    "title": "Multi‑Queue uygunluğu ve darboğaz",
+    "description": "Arayüz sürücüsü, gerçek RX/TX kuyrukları, SND çekirdekleri ve SecureXL durumunu birlikte kontrol et. Bir arayüzde yüksek hacim ve bir SND’de doygunluk varsa kuyruk başına yükü incele.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/Multi-Queue.htm",
+    "performance": {
+      "chapter": 8,
+      "pages": "265–269, 279, 316",
+      "use": "Guide",
+      "relatedCommands": [
+        "cpmq get -a",
+        "cat /proc/interrupts"
+      ]
+    }
+  },
+  {
+    "id": "max-power-mq-current",
+    "category": "Multi-Queue ve SMT",
+    "version": "Max Power · 2015",
+    "title": "Güncel Multi‑Queue arayüz durumları",
+    "description": "Üretici CLI’ında desteklenen arayüzlerin Multi‑Queue durumunu gösterir. Kılavuzun geçerli sürüm ve topoloji bölümünü kontrol et. Eski cpmq görünümü farklı olabilir.",
+    "referenceCommand": "mq_mng --show -a",
+    "source": "https://sc1.checkpoint.com/documents/R82.10/WebAdminGuides/EN/CP_R82.10_CLI_ReferenceGuide/Content/Topics-CLIG/PTG/MQ/mq_mng.htm",
+    "performance": {
+      "chapter": 8,
+      "pages": "267–273, 316",
+      "use": "ReadOnly",
+      "shell": "Expert",
+      "relatedCommands": [
+        "cpmq get -a"
+      ]
+    }
+  },
+  {
+    "id": "max-power-mq-change",
+    "category": "Multi-Queue ve SMT",
+    "version": "Max Power · 2015",
+    "title": "Multi‑Queue etkinleştirme ve kuyruk tahsisi",
+    "description": "Önce desteklenen NIC ve sürücü, boşta SND kapasitesi ve RX drop artışını doğrula. Kuyruk sayısını veya yapılandırmayı değiştirmeden güncel sürüm, model ve reboot gereksinimini teyit et.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/Multi-Queue.htm",
+    "performance": {
+      "chapter": 8,
+      "pages": "268–273, 279, 316",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "cpmq get -a"
+      ]
+    }
+  },
+  {
+    "id": "max-power-mq-reconfigure",
+    "category": "Multi-Queue ve SMT",
+    "version": "Max Power · 2015",
+    "title": "NIC veya SND tahsisi sonrası Multi‑Queue",
+    "description": "NIC ekleme/indeks değişikliği ya da SND tahsisi sonrasında mevcut ve fiilî kuyrukların ayrışmasına bak. İlk olarak okuma çıktısı al; eski cpmq reconfigure ve güncel prosedürün cihaz rolüne göre farklı olduğunu kaydet.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/MQ-Adding-Network-Interface.htm",
+    "performance": {
+      "chapter": 8,
+      "pages": "270–273, 316",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "cpmq get -a"
+      ]
+    }
+  },
+  {
+    "id": "max-power-mq-drop-followup",
+    "category": "Multi-Queue ve SMT",
+    "version": "Max Power · 2015",
+    "title": "Multi‑Queue açıkken RX drop devam ediyorsa",
+    "description": "Önce arayüz bazında IRQ/kuyruk dağılımı ve sürücü missed sayaçlarını geçmişe göre karşılaştır. Ardından tek akış, mikro patlama, ring, VLAN ve upstream kapasite olasılıklarını ayrı test et.",
+    "performance": {
+      "chapter": 8,
+      "pages": "272–274, 279",
+      "use": "Guide",
+      "relatedCommands": [
+        "netstat -ni",
+        "cat /proc/interrupts"
+      ]
+    }
+  },
+  {
+    "id": "max-power-hyperspect-proc",
+    "category": "Multi-Queue ve SMT",
+    "version": "Max Power · 2015",
+    "title": "Tarihî HyperSPECT durum sorgusu",
+    "description": "Eski proc düğümü HyperSPECT etkinliğini gösterebiliyordu. Güncel platformda SMT durumunu ve üretici desteğini doğrula.",
+    "referenceCommand": "cat /proc/smt_status",
+    "performance": {
+      "chapter": 8,
+      "pages": "273–277, 316",
+      "use": "Historical"
+    }
+  },
+  {
+    "id": "max-power-hyperspect-scaling",
+    "category": "Multi-Queue ve SMT",
+    "version": "Max Power · 2015",
+    "title": "HyperSPECT, SMT ve fiziksel çekirdekler",
+    "description": "Fiziksel çekirdek ile SMT sibling ayrımını yap. Bellek ve donanım koşullarını, Medium Path yükü ve yarışmayı ölç. Kitaptaki aktivasyon ve bellek eşiği eski platform kapsamıdır. Modern HyperFlow ayrı bir özelliktir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/HyperFlow.htm",
+    "performance": {
+      "chapter": 8,
+      "pages": "273–279",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "cat /proc/cpuinfo"
+      ]
+    }
+  },
+  {
+    "id": "max-power-hyperspect-vpn",
+    "category": "Multi-Queue ve SMT",
+    "version": "Max Power · 2015",
+    "title": "SMT açıkken IPsec performansı",
+    "description": "VPN throughput, worker doygunluğu, kripto offload ve birlikte çalışan sibling’leri aynı testte karşılaştır. CPU mantıksal sayısının artması tek tünelin aynı oranda hızlanacağını göstermez.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/SecureXL-Hardware-Acceleration.htm",
+    "performance": {
+      "chapter": 8,
+      "pages": "277–279, 141–149",
+      "use": "Guide",
+      "relatedCommands": [
+        "fw ctl multik stat",
+        "fwaccel stat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-manual-affinity-triage",
+    "category": "Affinity",
+    "version": "Max Power · 2015",
+    "title": "Elle affinity karar ağacı",
+    "description": "Lab, orta yük ve ağır darboğaz senaryolarını ayır. Önce IRQ/SND, firewall instance ve sistem süreçleri için başlangıç kanıtı al. CPU rezervi yoksa elle tahsis kapasite açmaz.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Allocation-of-Processing-CPU-Cores.htm",
+    "performance": {
+      "chapter": 9,
+      "pages": "281–286, 294–297",
+      "use": "Guide",
+      "relatedCommands": [
+        "fw ctl affinity -l -a -v",
+        "fw ctl multik stat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-affinity-sxl",
+    "category": "Affinity",
+    "version": "Max Power · 2015",
+    "title": "SecureXL açıkken arayüz affinity değerlendirmesi",
+    "description": "Arayüz, IRQ ve queue affinity’yi ayrı çıkar. Manuel tahsisle otomatik denge ve Multi‑Queue arasındaki etkileşimi güncel sürümde kontrol et. Tarihî SIM set akışını üretimde doğrudan uygulama.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Allocation-of-Processing-CPU-Cores.htm",
+    "performance": {
+      "chapter": 9,
+      "pages": "286–289, 297, 317",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "sim affinity -l",
+        "fw ctl affinity -l -a -v"
+      ]
+    }
+  },
+  {
+    "id": "max-power-affinity-no-sxl",
+    "category": "Affinity",
+    "version": "Max Power · 2015",
+    "title": "SecureXL kapalı senaryoda affinity ve kalıcılık",
+    "description": "Arayüz, firewall kernel worker ve süreç bağlılığının etkisi farklıdır. Kitaptaki fwaffinity.conf ve uygulama betiği eski işletim modelini anlatır. Anlık/kaydedilmiş ayarları ve dönüş planını yetkili bakımda doğrula.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Allocation-of-Processing-CPU-Cores.htm",
+    "performance": {
+      "chapter": 9,
+      "pages": "289–293, 297, 317",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "fw ctl affinity -l -a -v"
+      ]
+    }
+  },
+  {
+    "id": "max-power-affinity-daemon",
+    "category": "Affinity",
+    "version": "Max Power · 2015",
+    "title": "Daemon ve firewall worker affinity ayrımı",
+    "description": "Yüksek kullanıcı alanı sürecini, worker çekirdeği ve NIC IRQ yüküyle birlikte ölç. Log buffer ve management daemon etkisini ayrı gözle. Elle tahsis kararında reboot sonrası davranış ve cluster tutarlılığını doğrula.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Allocation-of-Processing-CPU-Cores.htm",
+    "performance": {
+      "chapter": 9,
+      "pages": "290–294, 317",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "fw ctl affinity -l -a -v",
+        "cpwd_admin list"
+      ]
+    }
+  },
+  {
+    "id": "max-power-affinity-case",
+    "category": "Affinity",
+    "version": "Max Power · 2015",
+    "title": "Dengesiz affinity örneğini inceleme",
+    "description": "En yoğun arayüzleri RX/PPS ile sırala, en yoğun IRQ ve worker’ların üst üste binip binmediğine bak. Gerçek yükü ölçerek eski örnekteki CPU numaralarını kendi cihaza taşımaktan kaçın.",
+    "performance": {
+      "chapter": 9,
+      "pages": "294–297",
+      "use": "Guide",
+      "relatedCommands": [
+        "netstat -ni",
+        "fw ctl affinity -l -a -v"
+      ]
+    }
+  },
+  {
+    "id": "max-power-retest-path",
+    "category": "Performans ölçümü",
+    "version": "Max Power · 2015",
+    "title": "Değişiklik sonrası yeniden ölçüm",
+    "description": "Aynı test akışını tekrar et. Gateway, switch, yönlendirici, yük dengeleyici, IPS, istemci ve sunucu kaynaklarını yeniden karşılaştır. Kitabın yaklaşık %50 çekirdek boşluğu ve %0,1 altı arayüz RX-DRP kıyası tarihîdir. İyileşmeyi yerel servis hedefleri ve ölçülen gecikme, kayıp ve bağlantı hızıyla değerlendir.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/Introduction-to-Performance-Tuning.htm",
+    "performance": {
+      "chapter": 10,
+      "pages": "299–300",
+      "use": "Guide"
+    }
+  },
+  {
+    "id": "max-power-routes-expert",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Expert IPv4 yönlendirme tablosu",
+    "description": "Expert tablosundaki default rota, gateway ve arayüzü Gaia Clish çıktısıyla karşılaştır. Dinamik, policy routing veya VSX bağlamında doğru tabloyu doğrula.",
+    "referenceCommand": "netstat -rn",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_Advanced_Routing_AdminGuide/Content/Topics-GARG/Routing-Options-Auto-Restore-of-Interface-Routes.htm",
+    "performance": {
+      "chapter": 3,
+      "pages": "10, 39, 51, 304",
+      "use": "Manual",
+      "shell": "Expert",
+      "relatedCommands": [
+        "show route"
+      ]
+    }
+  },
+  {
+    "id": "max-power-ifconfig-counters",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Tüm ağ arayüzlerinin eski sayaç görünümü",
+    "description": "ifconfig varsa arayüz ve carrier/error alanlarını gösterir. Sayaçları sürücü, komşu switch ve ethtool çıktısıyla çapraz kontrol et. Araç bulunmazsa modern Gaia gösterimlerini kullan.",
+    "referenceCommand": "ifconfig -a",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/Physical-Interfaces.htm",
+    "performance": {
+      "chapter": 2,
+      "pages": "20, 25, 155, 304",
+      "use": "Manual",
+      "shell": "Expert",
+      "relatedCommands": [
+        "show interfaces all"
+      ]
+    }
+  },
+  {
+    "id": "max-power-cpu-inventory",
+    "category": "CoreXL",
+    "version": "Max Power · 2015",
+    "title": "Çekirdek sayısını çeşitli görünümlerden doğrula",
+    "description": "Gaia CPU envanteri, işletim sistemi mantıksal CPU sayısı ve CoreXL listesi farklı kapsamlar gösterebilir. Çekirdek tahsisinden önce platform, VM vCPU ve kullanılan lisansı çapraz kontrol et.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Allocation-of-Processing-CPU-Cores.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "108, 140, 267, 302",
+      "use": "Guide",
+      "relatedCommands": [
+        "cpstat os -f cpu",
+        "cat /proc/cpuinfo"
+      ]
+    }
+  },
+  {
+    "id": "max-power-policy-threshold",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "Politika yükleme saatini performans olayıyla eşleştir",
+    "description": "Policy install zamanı, yüksek CPU, log artışı ve bağlantı yeniden değerlendirmesini aynı zaman çizelgesine koy. Beklenmeyen policy değişikliğini izleme veya mevcut alarm kuralıyla takip et.",
+    "performance": {
+      "chapter": 4,
+      "pages": "82–86",
+      "use": "Guide",
+      "relatedCommands": [
+        "cpstat fw -f policy"
+      ]
+    }
+  },
+  {
+    "id": "max-power-policy-name-cost",
+    "category": "Firewall ve policy",
+    "version": "Max Power · 2015",
+    "title": "Alan adı nesneleri ve kural değerlendirmenin maliyeti",
+    "description": "Kural hit’i, DNS çözümleme gecikmesi, nesne türü ve görünür politika yolunu incele. 2015 Domain nesnesi davranışını güncel sürüm ve katmanlar için doğrudan varsayma.",
+    "performance": {
+      "chapter": 4,
+      "pages": "84–87",
+      "use": "ChangeReview"
+    }
+  },
+  {
+    "id": "max-power-legacy-vpn-modes",
+    "category": "VPN",
+    "version": "Max Power · 2015",
+    "title": "Tarihî VPN kurulum modu ve CoreXL etkileşimi",
+    "description": "Traditional ve Simplified VPN ile eski MultiCore SSL örnekleri dönemine aittir. Etkin VPN şifreleme profilini, eş uyumunu, offload ve worker dağılımını modern cihazda gözlemle.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/SecureXL-Hardware-Acceleration.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "141–149",
+      "use": "Historical",
+      "relatedCommands": [
+        "fwaccel stat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-affinity-short",
+    "category": "Affinity",
+    "version": "Max Power · 2015",
+    "title": "Affinity kısa görünümü",
+    "description": "Özet affinity görünümünü mevcut geniş görünümle karşılaştır. Aynı sürüm, VS bağlamı ve cluster üyesinde ölçüm al.",
+    "referenceCommand": "fw ctl affinity -l",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CoreXL-Allocation-of-Processing-CPU-Cores.htm",
+    "performance": {
+      "chapter": 5,
+      "pages": "108–111, 312",
+      "use": "Manual",
+      "shell": "Expert",
+      "relatedCommands": [
+        "fw ctl affinity -l -a -v"
+      ]
+    }
+  },
+  {
+    "id": "max-power-stats-reset",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "SecureXL sayaçlarında sıfırlama yerine fark al",
+    "description": "Sıfırlama, önceki olay verisini ve diğer izleme sistemlerinin trendini etkileyebilir. Başlangıç ve bitiş örneklerinden fark al. Sıfırlama gerekiyorsa zamanını, sorumlusunu ve etkilenen ölçümü kaydet.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stats.htm",
+    "performance": {
+      "chapter": 6,
+      "pages": "171–175, 313",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "fwaccel stats -s"
+      ]
+    }
+  },
+  {
+    "id": "max-power-stats-watch",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "SecureXL F2F sayaçlarını kısa süre izleme",
+    "description": "watch ile F2F sayaç farklarını terminalde takip et. Olay penceresi bittiğinde Ctrl+C ile durdur. Sürekli çıktı gerekmiyorsa tek seferlik sorguyu kullan.",
+    "referenceCommand": "watch -d -n 2 fwaccel stats -p",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stats.htm",
+    "performance": {
+      "chapter": 6,
+      "pages": "218, 225, 313",
+      "use": "Manual",
+      "shell": "Expert"
+    }
+  },
+  {
+    "id": "max-power-drop-debug-load",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "Yoğun bağlantıda drop debug yükü",
+    "description": "Mevcut drop ve CPU sayaçlarıyla başla. Tüm trafiği debug etmenin yükünü ve ağ verisinin kayda geçmesini değerlendir. Sürüm için sınırlı TAC prosedürünü ve kapatma kontrolünü esas al.",
+    "performance": {
+      "chapter": 7,
+      "pages": "207–208, 251–254, 310",
+      "use": "ChangeReview",
+      "relatedCommands": [
+        "fw ctl pstat"
+      ]
+    }
+  },
+  {
+    "id": "max-power-sxl-tables",
+    "category": "SecureXL",
+    "version": "Max Power · 2015",
+    "title": "SecureXL bağlantı tablosu hacmi",
+    "description": "Kitap fwaccel conns çıktısı konusunda uyarır. Oturum tablosu büyükse toplu dökümden önce sayaç ve üreticiye uygun filtreli incelemeyi seç.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_PerformanceTuning_AdminGuide/Content/Topics-PTG/CLI/fwaccel-stat.htm",
+    "performance": {
+      "chapter": 6,
+      "pages": "221–225, 313",
+      "use": "Historical",
+      "relatedCommands": [
+        "fw tab -t connections -s",
+        "fwaccel conns"
+      ]
+    }
+  },
+  {
+    "id": "max-power-cisco-cpu",
+    "category": "Fiziksel ağ ve NIC",
+    "version": "Max Power · 2015",
+    "title": "Cisco işlemci yükünü oku",
+    "description": "Komşu yönlendiricinin CPU kullanımını test zamanıyla eşleştir. Cihaz üzerinde yalnızca izinli IOS izleme oturumunda incele.",
+    "referenceCommand": "show processes cpu",
+    "performance": {
+      "chapter": 1,
+      "pages": "12–13, 318",
+      "use": "NeighborDevice"
+    }
+  },
+  {
+    "id": "max-power-windows-trace",
+    "category": "Ağ ve routing",
+    "version": "Max Power · 2015",
+    "title": "Windows rota izleme",
+    "description": "Ağ test istemcisinden Windows tracert ile gidiş yönünü izle. Son düğüm gecikmesi ve gidiş–dönüş yol farkını ayrıca doğrula.",
+    "referenceCommand": "tracert <hedef>",
+    "performance": {
+      "chapter": 1,
+      "pages": "9–10, 306",
+      "use": "NeighborDevice"
+    }
+  },
+  {
+    "id": "max-power-legacy-platform-edition",
+    "category": "Performans",
+    "version": "Max Power · 2015",
+    "title": "SecurePlatform ve 32 bit Gaia tarihî örnekleri",
+    "description": "Eski sistem mimarisi veya SecurePlatform ağ ayarı yönergelerini güncel Gaia yapılandırmasına taşıma. Kurulu işletim sistemini ve donanım destek kapsamını envantere al.",
+    "source": "https://sc1.checkpoint.com/documents/R82.20/WebAdminGuides/EN/CP_R82.20_Gaia_AdminGuide/Content/Topics-GAG/System-Information-Overview.htm",
+    "performance": {
+      "chapter": 4,
+      "pages": "63–65, 305",
+      "use": "Historical",
+      "relatedCommands": [
+        "show version all"
+      ]
+    }
+  },
+  {
+    "id": "max-power-index-shell",
+    "category": "Performans ölçümü",
+    "version": "Max Power · 2015",
+    "title": "Kitabın CLI dizinini doğru cihazda kullanma",
+    "description": "Dizin Gaia Expert, Gaia Clish, eski SecurePlatform, Windows ve Cisco IOS örneklerini bir arada verir. Komutun hedef kabuğunu, sürümünü, donanım rolünü ve salt okuma niteliğini doğrula. Paket yakalama ve izleme için süre ve kapsamı sınırla.",
+    "performance": {
+      "chapter": 10,
+      "pages": "301–302, 305–309, 312–318",
+      "use": "Guide"
+    }
+  }
+]

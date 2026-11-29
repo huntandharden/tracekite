@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="../../catalog/troubleshooting.json" LogicalName="TraceKite.Troubleshooting.json" />
+    <EmbeddedResource Include="../../catalog/workbook-commands.json" LogicalName="TraceKite.Workbook.json" />
+    <EmbeddedResource Include="../../catalog/max-power.json" LogicalName="TraceKite.MaxPower.json" />
+    <ProjectReference Include="../TraceKite.Domain/TraceKite.Domain.csproj" />
+  </ItemGroup>
+</Project>

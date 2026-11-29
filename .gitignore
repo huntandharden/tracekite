@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.vs/
+.dotnet-sdk/
+.test-artifacts/
+artifacts/
+*.user
+.env
+.env.*
+*.pem
+*.ppk
+*.pcap
+*.pcapng
+*.log
+
